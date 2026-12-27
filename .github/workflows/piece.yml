@@ -1,0 +1,22 @@
+name: piece
+on:
+  workflow_dispatch:
+    inputs:
+      ranges: {description: 'JSON list of a-b output frames', required: true}
+      tag: {description: 'release to put pieces in', default: test}
+      preset: {default: medium}
+permissions: {contents: write}
+env: {GH_TOKEN: '${{ github.token }}'}
+jobs:
+  video:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy: {fail-fast: false, matrix: {r: '${{ fromJSON(inputs.ranges) }}'}}
+    steps:
+      - uses: actions/checkout@v4
+      - run: nproc; sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libgl1 libegl1 libgles2 && pip install -q mediapipe opencv-python-headless numpy && curl -sSfL https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task -o face_landmarker.task
+      - run: python3 lut.py; mkdir -p ov; for f in $(python3 groups.py need ${{ matrix.r }}); do gh release download graphics -p "$f" -D ov --clobber; done; ls -la ov
+      - run: PRESET=${{ inputs.preset }} python3 worker.py ${{ matrix.r }} v_${{ matrix.r }}.mp4
+      - run: |
+          gh release create ${{ inputs.tag }} --title ${{ inputs.tag }} --notes pieces 2>/dev/null || true
+          for k in 1 2 3; do gh release upload ${{ inputs.tag }} v_${{ matrix.r }}.mp4 --clobber && break; sleep 20; done
