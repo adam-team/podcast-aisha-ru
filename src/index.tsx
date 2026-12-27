@@ -119,7 +119,7 @@ const Whats: React.FC = () => {
   return <AbsoluteFill><AbsoluteFill style={{background: 'linear-gradient(0deg, rgba(14,6,34,.85) 0%, rgba(14,6,34,0) 42%)', opacity: a * (1 - out)}} />
     <div style={{position: 'absolute', left: 96, bottom: 84, opacity: 1 - out, transform: `translateY(${(1 - a) * 40 + out * 24}px)`}}>
       <div style={{fontFamily: 'Marck', fontSize: 56, color: GOLD, opacity: a}}>Интенсив</div>
-      <div style={{fontFamily: 'Unbounded', fontWeight: 700, fontSize: 50, letterSpacing: -1, color: CREAM, opacity: a, marginTop: 2}}>«Я хочу жить от души. Я есть»</div>
+      <div style={{fontFamily: 'Unbounded', fontWeight: 700, fontSize: 50, letterSpacing: -1, color: CREAM, opacity: a, marginTop: 2}}>«Душа, ум, тело»</div>
       <div style={{display: 'flex', alignItems: 'center', gap: 18, marginTop: 22, opacity: e(T, 0.5, 0.5)}}><Wa s={62} /><span style={{fontFamily: 'Onest', fontWeight: 700, fontSize: 48, color: CREAM}}>{TEL}</span></div>
     </div></AbsoluteFill>;
 };
@@ -131,16 +131,17 @@ const Outro: React.FC = () => {
   return <AbsoluteFill><Night T={T + 20} /><Threads T={T} calm={e(T, 0.5, 5, IO)} y={960} draw={e(T, 0, 2, IO)} amp={120} />
     <div style={{position: 'absolute', left: 120, top: 116, width: 1040}}>
       <div style={{fontFamily: 'Marck', fontSize: 84, color: GOLD, lineHeight: 1.1, ...q(0.3)}}>Приходите на интенсив</div>
-      <div style={{fontFamily: 'Unbounded', fontWeight: 800, fontSize: 92, lineHeight: 1.1, letterSpacing: -3, color: CREAM, marginTop: 18}}><div style={q(0.7)}>Я хочу жить</div><div style={q(0.9)}>от души. Я есть</div></div>
+      <div style={{fontFamily: 'Unbounded', fontWeight: 800, fontSize: 108, lineHeight: 1.1, letterSpacing: -4, whiteSpace: 'nowrap', color: CREAM, marginTop: 18}}><div style={q(0.7)}>Душа, ум, тело</div></div>
+      <div style={{fontFamily: 'Onest', fontWeight: 500, fontSize: 46, lineHeight: 1.25, color: CREAM, marginTop: 20, ...q(1.1)}}>для тех, кто хочет жить от души</div>
       <div style={{marginTop: 48}}>{GIVES.map((g, i) => <div key={g} style={{display: 'flex', gap: 24, alignItems: 'center', fontFamily: 'Onest', fontWeight: 500, fontSize: 42, lineHeight: 1.3, color: CREAM, marginBottom: 18, ...q(2 + i * 0.7)}}><svg width={40} height={40} viewBox="0 0 24 24" fill="none" stroke={RED} strokeWidth={3.200} strokeLinecap="round" strokeLinejoin="round"><path d="M4 12.500l5.500 5.500L20 6.500" strokeDasharray={26} strokeDashoffset={26 * (1 - e(T, 2.2 + i * 0.7, 0.5))} /></svg>{g}</div>)}</div>
     </div>
     <div style={{position: 'absolute', right: 120, top: 150, ...q(1.2)}}><Logo s={0.82} /></div>
     <div style={{position: 'absolute', right: 120, top: 500, width: 600, boxSizing: 'border-box', background: CREAM, borderRadius: 26, padding: '34px 38px 36px', transform: `scale(${(0.94 + 0.06 * e(T, 4.4, 0.7)) * pulse})`, opacity: e(T, 4.4, 0.5)}}>
-      <div style={{fontFamily: 'Onest', fontWeight: 700, fontSize: 38, color: NIGHT, lineHeight: 1.2}}>Напишите в WhatsApp</div>
+      <div style={{fontFamily: 'Onest', fontWeight: 700, fontSize: 38, color: NIGHT, lineHeight: 1.2}}>Хотите участвовать?<br />Напишите в WhatsApp</div>
       <div style={{display: 'flex', alignItems: 'center', gap: 16, marginTop: 20}}><Wa s={66} /><span style={{fontFamily: 'Onest', fontWeight: 800, fontSize: 53, letterSpacing: -1, color: NIGHT, whiteSpace: 'nowrap'}}>{TEL}</span></div>
-      <div style={{fontFamily: 'Onest', fontWeight: 500, fontSize: 31, color: '#5A4C6E', marginTop: 16}}>и забронируйте своё место</div>
+      <div style={{fontFamily: 'Onest', fontWeight: 500, fontSize: 31, color: '#5A4C6E', marginTop: 16}}>и получите от меня полную информацию</div>
     </div>
-    <div style={{position: 'absolute', right: 120, top: 816, width: 600, display: 'flex', justifyContent: 'center', gap: 12, alignItems: 'center', color: CREAM, fontFamily: 'Onest', fontWeight: 600, fontSize: 33, ...q(5.4)}}><Insta s={34} c={CREAM} />@dr.aisha_ayatkhakyzy</div>
+    <div style={{position: 'absolute', right: 120, top: 884, width: 600, display: 'flex', justifyContent: 'center', gap: 12, alignItems: 'center', color: CREAM, fontFamily: 'Onest', fontWeight: 600, fontSize: 33, ...q(5.4)}}><Insta s={34} c={CREAM} />@dr.aisha_ayatkhakyzy</div>
     <AbsoluteFill style={{background: NIGHT, opacity: Math.max(1 - e(T, 0, 0.5), e(T, D - 1.1, 1.0, IO))}} />
   </AbsoluteFill>;
 };

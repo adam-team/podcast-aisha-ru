@@ -1,5 +1,9 @@
 name: graphics
-on: {workflow_dispatch: , push: {paths: ['src/index.tsx', .github/workflows/graphics.yml]}}
+on:
+  workflow_dispatch:
+    inputs:
+      groups: {default: '[0,1,2,3,4,5]'}
+      ids: {description: 'only these clips', default: ''}
 permissions: {contents: write}
 concurrency: {group: graphics, cancel-in-progress: true}
 env: {GH_TOKEN: '${{ github.token }}'}
@@ -7,7 +11,7 @@ jobs:
   draw:
     runs-on: ubuntu-latest
     timeout-minutes: 350
-    strategy: {fail-fast: false, matrix: {g: [0, 1, 2, 3, 4, 5]}}
+    strategy: {fail-fast: false, matrix: {g: '${{ fromJSON(inputs.groups) }}'}}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -16,7 +20,7 @@ jobs:
       - run: npm install --no-audit --no-fund remotion@4.0.526 @remotion/cli@4.0.526 @remotion/fonts@4.0.526 react@19 react-dom@19 && npx remotion browser ensure && npx remotion bundle src/index.tsx --out-dir=bundle --log=error
       - run: |
           mkdir -p ov; gh release create graphics --title graphics --notes "overlay clips" 2>/dev/null || true
-          for id in $(python3 groups.py ${{ matrix.g }} 6); do
+          IDS="${{ inputs.ids }}"; for id in ${IDS:-$(python3 groups.py ${{ matrix.g }} 6)}; do
             npx remotion render bundle "${id/_/-}" "ov/$id.mov" --codec=prores --prores-profile=4444 --image-format=png --pixel-format=yuva444p10le --muted --concurrency=100% --log=error --color-space=bt709
             ls -la "ov/$id.mov"
           done

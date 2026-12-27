@@ -101,7 +101,7 @@ for x,y in zip(ov,ov[1:]): assert x["o"]+x["n"]<=y["o"],(x,y)
 assert sum(s["n"] for s in shots)+(BS-BO)+(N-BE)==N and all(s["n"]>12 for s in shots)
 # ---- parallel jobs: boundaries on cuts that no overlay crosses
 JOBS=int(os.environ.get("JOBS","16")); free=[s["o"] for s in shots if not any(v["o"]<s["o"]<v["o"]+v["n"] for v in ov)]+[BO,BE]
-cuts=[0]+sorted({min(free,key=lambda x:abs(x-N*i/JOBS)) for i in range(1,JOBS)})+[N]; cuts=sorted(set(cuts))
+cuts=[0]+sorted({min(free,key=lambda x:abs(x-N*i/JOBS)) for i in range(1,JOBS)})+[N]; cuts=sorted(set(cuts)|{min(free,key=lambda x:abs(x-c)) for c in (88400,93100,95200)})   # small pieces near the end, so late changes stay cheap
 chunks=[[a,b] for a,b in zip(cuts,cuts[1:])]
 def stamp(o): s=o//FPS; return f"{s//3600}:{s//60%60:02d}:{s%60:02d}" if N/FPS>=3600 else f"{s//60:02d}:{s%60:02d}"
 ch=[(0,"Самые сильные моменты"),(BS,"Ум, душа и тело: о чём подкаст")]+[(m2o(q[0]-.12),q[3]) for q in Q]+[(m2o(3869.40),"Приглашение на интенсив")]
