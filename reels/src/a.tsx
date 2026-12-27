@@ -10,10 +10,10 @@ export const Kino: React.FC<{c: Ctx}> = ({c}) => {
   const {T, P, cap, ban} = c, GOLD = '#F2C879', CR = '#FBF3E4';
   const cd = last(P, T, ['card']), CD = 1.9, on = cd && T < cd.t + CD ? Math.min(e(T, cd.t - 0.05, 0.25), 1 - e(T, cd.t + CD - 0.3, 0.3)) : 0;
   const tt = 1 - e(T, 3.0, 0.5, INOUT), cut = c.si ? 1 - e(c.ss, 0, 0.45) : 0, ty = mix(0, 560, ban);
-  const cy = mix(1230, 1440, ban);
+  const cy = T < 3.3 ? 1390 : mix(1230, 1370, ban);
   return <AbsoluteFill style={{background: '#070605'}}>
     <div style={{position: 'absolute', inset: 0, transform: `translateY(${ty}px)`}}>
-      <Foot c={c} w={1080} h={1920} fx={540} fy={575} s={1.2} push={0.07} filter="contrast(1.08) saturate(.78) sepia(.16) brightness(.97)" />
+      <Foot c={c} w={1080} h={mix(1920, 1400, ban)} fx={540} fy={mix(575, 420, ban)} s={mix(1.2, 0.87, ban)} push={mix(0.07, 0.02, ban)} filter="contrast(1.08) saturate(.78) sepia(.16) brightness(.97)" />
       <AbsoluteFill style={{background: 'radial-gradient(ellipse 85% 60% at 50% 32%, rgba(0,0,0,0) 45%, rgba(8,5,2,.55) 100%)'}} />
       <AbsoluteFill style={{background: 'linear-gradient(rgba(10,6,3,0) 48%, rgba(10,6,3,.72) 74%, rgba(10,6,3,.9))'}} />
     </div>
@@ -21,7 +21,7 @@ export const Kino: React.FC<{c: Ctx}> = ({c}) => {
     {ban > 0 && <div style={{position: 'absolute', left: 0, top: 0, width: 1080, height: 800, transform: `translateY(${(1 - ban) * -820}px)`, background: 'linear-gradient(#070605 86%, transparent)'}}>
       <Cover w={860} style={{position: 'absolute', left: 110, top: 215, boxShadow: '0 0 0 2px rgba(242,200,121,.7), 0 30px 60px #000'}} />
       <div style={{position: 'absolute', top: 716, width: 1080, textAlign: 'center', fontFamily: 'LoraI', fontStyle: 'italic', fontSize: 40, color: GOLD}}>полная версия подкаста на YouTube</div></div>}
-    {tt > 0 && <div style={{position: 'absolute', left: 80, width: 920, top: 880, opacity: tt, textAlign: 'center', fontFamily: 'Prata', color: CR, fontSize: fit(P.title, 900, 92, 0.6), lineHeight: 1.2, textShadow: '0 4px 40px #000'}}>
+    {tt > 0 && <div style={{position: 'absolute', left: 80, width: 920, top: 1010, opacity: tt, textAlign: 'center', fontFamily: 'Prata', color: CR, fontSize: fit(P.title, 900, 92, 0.6), lineHeight: 1.2, textShadow: '0 4px 40px #000'}}>
       {P.title.split('\n').map((l: string, i: number) => <div key={i} style={{opacity: e(T, 0 + i * 0.25, 0.5) + (i ? 0 : 0.5), letterSpacing: mix(6, 0, e(T, i * 0.25, 1.6))}}>{l}</div>)}
       <div style={{height: 2, background: GOLD, width: 300 * e(T, 0.3, 1.2), margin: '26px auto 0'}} /></div>}
     {cap && <div style={{position: 'absolute', left: 110, width: 860, top: cy, textAlign: 'center', fontFamily: 'LoraI', fontStyle: 'italic', fontWeight: 600, fontSize: 60, lineHeight: 1.26, color: CR, textShadow: '0 2px 6px rgba(0,0,0,.9), 0 0 40px rgba(0,0,0,.7)', opacity: e(T, cap.t - 0.05, 0.3)}}>
@@ -45,7 +45,7 @@ export const Zhurnal: React.FC<{c: Ctx}> = ({c}) => {
     <div style={{position: 'absolute', left: 70, right: 70, top: 196, display: 'flex', justifyContent: 'space-between', fontFamily: 'Golos', fontWeight: 600, fontSize: 30, borderBottom: `3px solid ${INK}`, paddingBottom: 12}}><span>{NAME}</span><span style={{color: RED}}>подкаст</span></div>
     <div style={{position: 'absolute', left: 70, top: 276, width: 940, height: 320, overflow: 'hidden'}}>
       <div style={{position: 'absolute', inset: 0, transform: `translateY(${-ban * 340}px)`, display: 'flex', alignItems: 'center'}}>
-        {hd?.k === 'list' ? <div style={{fontFamily: 'OldB', fontSize: 84, lineHeight: 1.16}}>{hd.v.map((x: string, i: number) => <div key={x} style={{opacity: e(T, hd.t + i * 1.7, 0.4), display: 'flex', alignItems: 'center', gap: 26}}><span style={{width: 26, height: 26, borderRadius: 99, background: i ? 'transparent' : RED, border: `5px solid ${RED}`}} />{x}</div>)}</div>
+        {hd?.k === 'list' ? <div style={{fontFamily: 'OldB', fontSize: Math.min(84, 300 / hd.v.length / 1.16), lineHeight: 1.16}}>{hd.v.map((x: string, i: number) => <div key={x} style={{opacity: e(T, hd.t + i * 1.7, 0.4), display: 'flex', alignItems: 'center', gap: 26}}><span style={{width: 26, height: 26, borderRadius: 99, background: i ? 'transparent' : RED, border: `5px solid ${RED}`}} />{x}</div>)}</div>
           : <div style={{fontFamily: 'OldB', fontSize: fs, lineHeight: 1.02, letterSpacing: -1}}>{text.split(' ').map((w: string, i: number) => { const a = T < 0.8 && !hd ? 1 : e(T, t0 - 0.05 + i * 0.05, 0.5); return <span key={text + i} style={{display: 'inline-block', overflow: 'hidden', verticalAlign: 'top', paddingBottom: fs * 0.12, marginBottom: -fs * 0.12, marginRight: fs * 0.25}}><span style={{display: 'inline-block', transform: `translateY(${(1 - a) * 110}%)`}}>{w}</span></span>; })}</div>}
       </div>
       {art && T < art.t + 3.2 && [0, 1, 2, 3, 4, 5, 6, 7].map((i) => <div key={i} style={{position: 'absolute', left: 40 + i * 122, top: 0, width: 14, height: 320, background: RED, transform: `translateY(${(1 - e(T, art.t + i * 0.05, 0.4) + e(T, art.t + 2.8, 0.4, INOUT)) * -330}px)`}} />)}
@@ -68,19 +68,20 @@ export const Kinetika: React.FC<{c: Ctx}> = ({c}) => {
   const {T, P, cap, ban} = c, AC = '#D8FF3E', K = '#0A0A0A';
   const sl = last(P, T, ['slab']), SD = 0.95, on = sl && T >= sl.t - 0.04 && T < sl.t + SD, inv = on && sl ? Math.floor((T - sl.t) * 12.5) % 6 === 1 : false;
   const tt = T < 2.6, hit = 1 - e(c.ss, 0, 0.22), ty = mix(0, 520, ban), sh = c.ss < 0.16 && c.si ? Math.sin(c.ss * 160) * 14 * hit : 0;
-  const cs = cap ? fitBox(cap.p.map((w) => w.x).join(' '), 900, 330, 142, 0.5, 1.14) : 100;
+  const tf = fit(P.title, 900, 112, 0.53), tb = 1030 + P.title.split('\n').length * tf * 1.12;
+  const cs = cap ? fitBox(cap.p.map((w) => w.x).join(' '), 880, 330, 142, 0.57, 1.16) : 100;
   return <AbsoluteFill style={{background: K, color: '#fff'}}>
     <div style={{position: 'absolute', inset: 0, transform: `translate(${sh}px, ${ty}px) scale(${1 + hit * 0.05})`}}>
-      <Foot c={c} w={1080} h={1920} fx={540} fy={mix(590, 640, ban)} s={1.2} push={0.05} filter="grayscale(1) contrast(1.22) brightness(1.04)" />
+      <Foot c={c} w={1080} h={mix(1920, 1400, ban)} fx={540} fy={mix(tt ? 540 : 590, 430, ban)} s={mix(1.2, 0.87, ban)} push={mix(0.05, 0.02, ban)} filter="grayscale(1) contrast(1.22) brightness(1.04)" />
       <AbsoluteFill style={{background: 'linear-gradient(rgba(10,10,10,0) 46%, rgba(10,10,10,.82) 66%, #0A0A0A 88%)'}} /></div>
     <div style={{position: 'absolute', top: 0, left: 0, height: 14, width: `${100 * T / c.talk}%`, background: AC}} />
     {ban > 0 && <div style={{position: 'absolute', left: 0, top: 0, width: 1080, height: 760, background: AC, transform: `translateY(${(1 - ban) * -780}px)`}}><Cover w={860} style={{position: 'absolute', left: 110, top: 200, outline: `10px solid ${K}`}} /><div style={{position: 'absolute', top: 698, left: 0, width: 1080, textAlign: 'center', fontFamily: 'Oswald', fontWeight: 700, color: K, fontSize: 40, lineHeight: 1.2}}>ВЕСЬ ПОДКАСТ НА YOUTUBE</div></div>}
-    {tt && <div style={{position: 'absolute', left: 80, top: 850, width: 940, fontFamily: 'Oswald', fontWeight: 700, textTransform: 'uppercase', fontSize: fit(P.title, 900, 128, 0.53), lineHeight: 1.12, color: AC}}>
+    {tt && <div style={{position: 'absolute', left: 80, top: 1000, width: 940, fontFamily: 'Oswald', fontWeight: 700, textTransform: 'uppercase', fontSize: tf, lineHeight: 1.12, color: AC}}>
       {P.title.split('\n').map((l: string, i: number) => <div key={i} style={{transform: `translateX(${(1 - (i ? e(T, i * 0.12, 0.35) : 1)) * -1100}px)`}}>{l}</div>)}</div>}
-    {cap && !on && <div style={{position: 'absolute', left: 80, width: 920, top: tt ? 1270 : mix(1130, 1290, ban), fontFamily: 'Oswald', fontWeight: 700, textTransform: 'uppercase', fontSize: Math.min(cs, tt ? 92 : ban > 0.1 ? 112 : 142), lineHeight: 1.16, letterSpacing: -1}}>
+    {cap && !on && <div style={{position: 'absolute', left: 80, width: 920, top: tt ? tb : mix(1200, 1340, ban), fontFamily: 'Oswald', fontWeight: 700, textTransform: 'uppercase', fontSize: Math.min(cs, tt ? 76 : ban > 0.1 ? 104 : 142), lineHeight: 1.16, letterSpacing: -1}}>
       {cap.p.map((w, i) => { const a = e(T, w.t - 0.05, 0.14); return <span key={i} style={{display: 'inline-block', marginRight: '.24em', opacity: a > 0.05 ? 1 : 0, transform: `scale(${1.5 - 0.5 * a})`, transformOrigin: '20% 60%', ...(w.k ? {background: AC, color: K, padding: '0 .12em', marginLeft: '-.04em'} : {})}}>{w.x}</span>; })}</div>}
     {on && sl && <AbsoluteFill style={{background: inv ? K : AC, color: inv ? AC : K, justifyContent: 'center', alignItems: 'center'}}>
-      <div style={{fontFamily: 'Oswald', fontWeight: 700, whiteSpace: 'pre', textAlign: 'center', fontSize: fit(sl.v, 920, 900, 0.53), lineHeight: 1.08, transform: `scale(${1.25 - 0.25 * e(T, sl.t - 0.04, 0.25)}) rotate(${(1 - e(T, sl.t - 0.04, 0.3)) * -5}deg)`}}>{sl.v}</div></AbsoluteFill>}
+      <div style={{fontFamily: 'Oswald', fontWeight: 700, whiteSpace: 'pre', textAlign: 'center', fontSize: fit(sl.v, 900, 900, 0.57), lineHeight: 1.08, transform: `scale(${1.25 - 0.25 * e(T, sl.t - 0.04, 0.25)}) rotate(${(1 - e(T, sl.t - 0.04, 0.3)) * -5}deg)`}}>{sl.v}</div></AbsoluteFill>}
     <End c={c} th={{bg: <AbsoluteFill style={{background: K}}><div style={{position: 'absolute', left: 0, top: 0, width: 1080, height: 24, background: AC}} /><div style={{position: 'absolute', left: 0, bottom: 0, width: 1080, height: 180, background: AC}} /></AbsoluteFill>, ink: '#fff', ac: AC, acInk: K, big: {fontFamily: 'Oswald', fontWeight: 700, color: AC, letterSpacing: -3}, txt: {fontFamily: 'Golos', fontWeight: 700}, phoneFont: {fontFamily: 'Oswald'}, radius: 0, align: 'left', from: 'left', nameSize: 176, upper: true}} />
   </AbsoluteFill>;
 };

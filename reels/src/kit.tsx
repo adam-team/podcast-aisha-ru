@@ -65,7 +65,7 @@ export const End: React.FC<{c: Ctx; th: Theme}> = ({c, th}) => {
       <div style={{position: 'absolute', left: 80, top: 330 + ns * 1.56 + 40, width: 880, ...q(0.15)}}><div style={{transform: `rotate(${rot}deg)`}}><Cover w={880} style={{borderRadius: Math.min(th.radius, 28), boxShadow: '0 24px 60px rgba(0,0,0,.28)', ...th.coverStyle}} /></div></div>
       <div style={{...box, top: 330 + ns * 1.56 + 590, display: 'flex', alignItems: 'center', justifyContent: L ? 'flex-start' : 'center', gap: 22, ...q(0.35)}}><Yt s={92} /><span style={{...th.txt, fontSize: 60, fontWeight: 800}}>на YouTube</span></div>
       <div style={{...box, top: 330 + ns * 1.56 + 685, ...th.txt, fontSize: 54, ...q(0.55)}}>Ссылка в шапке профиля</div>
-      <div style={{...box, top: 330 + ns * 1.56 + 790, ...q(0.9)}}><span style={{...th.txt, fontSize: 36, opacity: 0.85}}>Интенсив «Душа, ум, тело» · WhatsApp {PHONE}</span></div>
+      <div style={{...box, top: 330 + ns * 1.56 + 790, ...q(0.9)}}><span style={{...th.txt, display: 'inline-block', fontSize: 40, lineHeight: 1.3, whiteSpace: 'nowrap', opacity: 0.9}}>Интенсив «Душа, ум, тело»<br />WhatsApp {PHONE}</span></div>
     </>; })()}
   </AbsoluteFill>;
 };
