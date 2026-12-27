@@ -1,0 +1,13 @@
+name: rvoice
+on: {push: {branches: [reels], paths: [reels/voice_job.py]}}
+permissions: {contents: write}
+env: {GH_TOKEN: '${{ github.token }}', WORK: work}
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg python3-numpy && mkdir work && gh release download work -p '*.flac' -D work
+      - run: PYTHONPATH=. /usr/bin/python3 reels/voice_job.py && ffmpeg -v error -i voice.wav -c:a flac voice.flac && ls -la
+      - run: gh release create reels --target reels --title reels --notes "vertical reels, working files" 2>/dev/null || true; gh release upload reels voice.flac env.npy --clobber
