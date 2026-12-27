@@ -87,6 +87,6 @@ if __name__=="__main__":
             for nm in("raw","dn"): subprocess.run(["ffmpeg","-v","error","-y","-ss",str(a),"-t",str(d),"-i",f"{D}/{nm}.flac",f"{D}/{nm}_{int(a)}.wav"],check=True)
     b=build(vo).astype(np.float32); del vo; import re
     F=["ffmpeg","-hide_banner","-nostats","-y","-f","f32le","-ar",str(SR),"-ac","2","-i","-"]; pre="volume=8dB,acompressor=threshold=-10dB:ratio=3:attack=3:release=90:knee=4:detection=peak,"
-    lim="alimiter=limit=0.80:attack=4:release=70:level=false"
+    lim="alimiter=limit=0.75:attack=4:release=70:level=false"
     I=float(re.findall(r"I:\s+(-?[\d.]+) LUFS",subprocess.run(F+["-af",pre+lim+",ebur128","-f","null","-"],input=b.tobytes(),capture_output=True).stderr.decode())[-1]); print("before trim",I)
     subprocess.run(F+["-af",f"{pre}volume={-14-I:.2f}dB,{lim}","-c:a","flac","-sample_fmt","s32",f"{D}/master.flac"],input=b.tobytes(),capture_output=True,check=True)

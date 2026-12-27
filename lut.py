@@ -6,9 +6,9 @@ def hsv(r):
 def bump(h,c,w): x=np.abs((h-c+180)%360-180)/w; return np.clip(1-x,0,1)**2*(3-2*np.clip(1-x,0,1))
 def grade(r,cam=2):
     r=np.clip(r,0,1).astype(np.float64)
-    if cam==1: r=r**.93*np.array([1.02,1.0,1.0])                     # the side camera is a touch darker
+    if cam==1: r=r**.93*np.array([1.035,.99,1.0])                     # the side camera is a touch darker
     h,s,v=hsv(r); Y=(r*[.2126,.7152,.0722]).sum(-1,keepdims=True); c=r-Y
-    sat=1+.0*s; sat=sat-.30*bump(h,255,55)-.10*bump(h,357,22)*s-.18*bump(h,120,60)+.10*bump(h,42,20)*(s>.4)+.22*bump(h,20,24)*np.clip((.75-s)/.15,0,1)
+    sat=1+.0*s; sat=sat-.30*bump(h,255,55)-.10*bump(h,357,22)*s-.18*bump(h,120,60)+.10*bump(h,42,20)*(s>.4)+.05*bump(h,22,20)*np.clip((.75-s)/.15,0,1)+.30*bump(h,356,20)*np.clip((s-.28)/.1,0,1)*np.clip((.66-s)/.12,0,1)
     c=c*sat[...,None]
     t=Y[...,0]; t=np.clip(t,0,1)**.88                                    # open the mid-tones
     t=t+.10*(t-.42)*4*t*(1-t)                                            # soft S curve
@@ -18,7 +18,7 @@ def grade(r,cam=2):
     sh=np.clip(1-t/.45,0,1)[...,None]**1.3; hi=np.clip((t-.45)/.5,0,1)[...,None]
     out=out+sh*np.array([.006,.004,.012])+hi*np.array([.012,.002,-.014])
     skin=(bump(h,18,22)*np.clip((s-.12)/.1,0,1)*np.clip((.72-s)/.15,0,1)*np.clip((v-.2)/.2,0,1))[...,None]
-    out=out+skin*np.array([.052,-.004,.010])                              # rosy, slightly brighter skin
+    out=out+skin*np.array([.030,.004,.020])                              # rosy, slightly brighter skin
     wall=(bump(h,250,40)*np.clip(1-v/.6,0,1))[...,None]; out=out+wall*np.array([.030,.006,.004])
     return np.clip(out,0,1)
 if __name__=="__main__":

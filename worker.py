@@ -4,7 +4,7 @@ from concurrent.futures import ThreadPoolExecutor
 import face_retouch as FR
 from lib import href, NET, CAM1, CAM2
 A,B=map(int,sys.argv[1].split("-")); OUT=sys.argv[2]; P=json.load(open("src/plan.json")); W,H=1920,1080; SZ=W*H*3
-SHINE,LINES=float(os.environ.get("SHINE",".78")),float(os.environ.get("LINES",".72")); cv2.setNumThreads(1)
+SHINE,LINES=float(os.environ.get("SHINE",".70")),float(os.environ.get("LINES",".70")); cv2.setNumThreads(1)
 X264=["-preset",os.environ.get("PRESET","medium"),"-profile:v","high","-b:v","12M","-maxrate","18M","-bufsize","24M","-g","50","-bf","2","-pix_fmt","yuv420p"]
 HEAD={1:(816,300),2:(848,285)}
 def matrix(cam,z,lay):
