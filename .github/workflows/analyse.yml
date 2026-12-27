@@ -1,0 +1,24 @@
+name: analyse
+on: workflow_dispatch
+permissions: {contents: write}
+env: {GH_TOKEN: '${{ github.token }}'}
+jobs:
+  video:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg python3-numpy
+      - run: /usr/bin/python3 -c "from lib import href;print(href('/звук с микрофона/1256 - 29 Nov 2026/Stereo Mix.wav'))" > u && curl -sSfL --retry 5 "$(cat u)" -o mic.wav
+      - run: /usr/bin/python3 analyse.py
+      - run: gh release create work --title work --notes "working files" 2>/dev/null || true; gh release upload work cam1.jpg cam2.jpg --clobber
+  sound:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg python3-numpy
+      - run: /usr/bin/python3 -c "from lib import href;print(href('/звук с микрофона/1256 - 29 Nov 2026/Stereo Mix.wav'))" > u && curl -sSfL --retry 5 "$(cat u)" -o mic.wav
+      - run: curl -sSfL https://github.com/Rikorose/DeepFilterNet/releases/download/v0.5.6/deep-filter-0.5.6-x86_64-unknown-linux-musl -o df && chmod +x df
+      - run: ffmpeg -v error -i mic.wav -af "adeclip,highpass=f=70" -ac 1 -ar 48000 -c:a pcm_s16le m.wav && mkdir o && ./df --atten-lim-db 24 --compensate-delay -o o m.wav && ls -la o
+      - run: ffmpeg -v error -i o/m.wav -c:a flac dn.flac && ffmpeg -v error -i m.wav -c:a flac raw.flac && (gh release create work --title work --notes "working files" 2>/dev/null || true) && gh release upload work dn.flac raw.flac --clobber && ls -la *.flac

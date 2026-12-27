@@ -1,0 +1,6 @@
+__pycache__
+node_modules
+*.wav
+*.flac
+*.tar
+*.mp4
