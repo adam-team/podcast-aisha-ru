@@ -1,0 +1,49 @@
+name: reels
+on: {push: {branches: [reels], paths: [reels/queue.json]}}
+permissions: {contents: write}
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: {q: '${{ steps.q.outputs.q }}'}
+    steps:
+      - uses: actions/checkout@v4
+      - id: q
+        run: echo "q=$(tr -d '\n' < reels/queue.json)" >> $GITHUB_OUTPUT
+  reel:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy: {fail-fast: false, max-parallel: 12, matrix: {r: '${{ fromJSON(needs.plan.outputs.q) }}'}}
+    env: {GH_TOKEN: '${{ github.token }}', R: '${{ matrix.r }}'}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - id: key
+        run: nproc; free -g | head -2; echo "k=$(python3 -c "import json,hashlib,sys;p=json.load(open('reels/plans/$R.json'));print(hashlib.sha1((json.dumps(p['shots'])+p['st']+open('reels/prep.py').read()+open('reels/face2.py').read()).encode()).hexdigest()[:16])")" >> $GITHUB_OUTPUT
+      - id: plate
+        uses: actions/cache@v4
+        with: {path: plate, key: 'plate-${{ matrix.r }}-${{ steps.key.outputs.k }}'}
+      - name: tools
+        run: |
+          (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libgl1 libegl1 libgles2 libnss3 libatk1.0-0 libgbm1 libasound2t64 libxrandr2 libxkbcommon0 libxfixes3 libxcomposite1 libxdamage1 libatk-bridge2.0-0 libpango-1.0-0 libcairo2 libcups2 >/dev/null) & A=$!
+          (pip install -q mediapipe opencv-python-headless numpy onnxruntime faster-whisper) & B=$!
+          (cd reels && npm install --no-audit --no-fund remotion@4.0.526 @remotion/cli@4.0.526 @remotion/fonts@4.0.526 react@19 react-dom@19 >/dev/null) & C=$!
+          curl -sSfL https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task -o face_landmarker.task
+          curl -sSfL https://github.com/PeterL1n/RobustVideoMatting/releases/download/v1.0.0/rvm_mobilenetv3_fp32.onnx -o rvm.onnx
+          wait $A && wait $B && wait $C; cd reels && npx remotion browser ensure
+      - name: footage
+        if: steps.plate.outputs.cache-hit != 'true'
+        run: mkdir -p plate && time python3 reels/prep.py $R plate && ls -la plate
+      - name: picture
+        run: |
+          cp plate/* reels/public/ && cat plate/faces.json && python3 -c "import json;json.dump(dict(plan=json.load(open('reels/plans/$R.json')),faces=json.load(open('plate/faces.json'))),open('reels/props.json','w'))"
+          cd reels && time npx remotion render src/index.tsx reel ../silent.mp4 --props=props.json --codec=h264 --crf=17 --pixel-format=yuv420p --color-space=bt709 --concurrency=100% --muted --offthreadvideo-cache-size-in-bytes=1500000000 --timeout=120000 --log=warn
+      - name: sound
+        run: |
+          gh release download reels -p voice.flac && python3 reels/mix.py $R voice.flac mix.wav
+          ffmpeg -v error -y -i silent.mp4 -i mix.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 256k -shortest -movflags +faststart $R.mp4 && ls -la $R.mp4
+          D=$(python3 -c "import json;print(json.load(open('reels/plans/$R.json'))['frames']/25)"); ffmpeg -v error -y -i $R.mp4 -vf "fps=24/$D,scale=270:-2,tile=8x3" -frames:v 1 -q:v 4 $R.jpg
+          for k in 1 2 3; do gh release upload reels $R.mp4 $R.jpg --clobber && break; sleep 15; done
+      - name: check
+        run: python3 reels/verify.py $R $R.mp4 && gh release upload reels $R.json --clobber

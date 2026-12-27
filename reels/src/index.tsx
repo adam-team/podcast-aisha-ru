@@ -1,0 +1,11 @@
+import React from 'react';
+import {Composition, getInputProps, registerRoot, staticFile} from 'remotion';
+import {loadFont} from '@remotion/fonts';
+import {Face, useCtx} from './kit';
+import {Kinetika, Kino, Zhurnal} from './a';
+import {Chat, Chertezh, Kollazh, Tetrad} from './b';
+const F: [string, string, string, string?][] = [['Prata', 'Prata', '400'], ['Lora', 'Lora', '400 700'], ['LoraI', 'LoraI', '400 700', 'italic'], ['OldB', 'OldB', '700'], ['Golos', 'Golos', '400 900'], ['Oswald', 'Oswald', '200 700'], ['Caveat', 'Caveat', '400 700'], ['Pangolin', 'Pangolin', '400'], ['Manrope', 'Manrope', '200 800'], ['Dela', 'Dela', '400'], ['Rubik', 'Rubik', '300 900'], ['JBMono', 'JBMono', '100 800']];
+F.forEach(([family, file, weight, style]) => loadFont({family, url: staticFile(`fonts/${file}.ttf`), weight, style: (style || 'normal') as any}));
+const ST: Record<string, React.FC<{c: any}>> = {kino: Kino, zhurnal: Zhurnal, kinetika: Kinetika, tetrad: Tetrad, chat: Chat, kollazh: Kollazh, chertezh: Chertezh};
+const Reel: React.FC<{plan: any; faces: Face[]}> = ({plan, faces}) => { const c = useCtx(plan, faces), S = ST[plan.st]; return <S c={c} />; };
+registerRoot(() => <Composition id="reel" component={Reel as any} width={1080} height={1920} fps={25} durationInFrames={10} defaultProps={getInputProps() as any} calculateMetadata={({props}: any) => ({durationInFrames: props.plan.frames})} />);
