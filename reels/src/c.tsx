@@ -82,9 +82,9 @@ export const Risunok: React.FC<{c: Ctx}> = ({c}) => {
   const {T, P, cap, ban} = c, evs: Ev[] = P.ev.filter((v: Ev) => v.k === 'sc' || v.k === 'off'), i = evs.map((v) => v.t <= T).lastIndexOf(true), cur = evs[i];
   const open = cur?.k === 'sc' ? cur : cur && T < cur.t + 0.22 && evs[i - 1]?.k === 'sc' ? evs[i - 1] : undefined, o = !open ? 0 : cur!.k === 'off' ? 1 - e(T, cur!.t, 0.22) : e(T, open.t, 0.2);
   const next = open && evs.find((v) => v.t > open.t), ph = open ? P.ev.filter((v: Ev) => v.k === 'ph' && v.t >= open.t && (!next || v.t <= next.t)).map((v: Ev) => T - v.t) : [], sc = open && SC[open.v];
-  const tt = 1 - e(T, 3.0, 0.45, INOUT), [l1, ...rest] = P.title.split('\n'), ty = Math.max(tt * 330, ban * 640), light = !(o > 0.5 && sc && !sc.dark);
+  const tt = 1 - e(T, 3.0, 0.45, INOUT), [l1, ...rest] = P.title.split('\n'), ty = Math.max(tt * 330, ban * 610), light = !(o > 0.5 && sc && !sc.dark);
   return <AbsoluteFill style={{background: C.cream, overflow: 'hidden'}}>
-    <div style={{position: 'absolute', inset: 0, transform: `translateY(${ty}px)`}}><Foot c={c} w={1080} h={1920} fx={540} fy={mix(650, 470, ban)} s={mix(1.42, 1.0, Math.max(ban, tt * 0.45))} push={0.03} filter="contrast(1.03) saturate(1.04) brightness(1.03)" /></div>
+    <div style={{position: 'absolute', inset: 0, transform: `translateY(${ty}px)`}}><Foot c={c} w={1080} h={1920} fx={540} fy={mix(650, 470, ban)} s={mix(1.42, 0.94, Math.max(ban, tt * 0.45))} push={0.03} filter="contrast(1.03) saturate(1.04) brightness(1.03)" /></div>
     <AbsoluteFill style={{background: 'linear-gradient(rgba(0,0,0,0) 58%, rgba(0,0,0,.42) 72%, rgba(0,0,0,.5))'}} />
     {tt > 0 && <div style={{position: 'absolute', inset: 0, opacity: tt}}><div style={{position: 'absolute', width: 1080, height: 680, background: `linear-gradient(${C.cream} 72%, rgba(252,247,225,0))`}} />
       <div style={{position: 'absolute', top: 205, left: 60, width: 960, textAlign: 'center'}}><div style={{...SAN, fontSize: 60, color: '#2E211A'}}>{l1}</div>
@@ -93,7 +93,7 @@ export const Risunok: React.FC<{c: Ctx}> = ({c}) => {
       <Cover w={860} style={{position: 'absolute', left: 110, top: 215, borderRadius: 30, boxShadow: '0 18px 44px rgba(60,40,10,.28)'}} />
       <div style={{position: 'absolute', top: 716, width: 1080, display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 20}}><Yt s={70} /><span style={{...SAN, fontSize: 42, color: C.ink}}>полная версия на <span style={{...SER, fontSize: 50, color: '#0C8F63'}}>YouTube</span></span></div></div>}
     {open && sc && o > 0 && <AbsoluteFill style={{background: C.cream, opacity: o}}><svg width={1080} height={1920} viewBox="0 0 1080 1920">{React.createElement(sc.f, {t: T - open.t, p: ph, T})}</svg></AbsoluteFill>}
-    {cap && T < c.talk && <Sub cap={cap} T={T} y={mix(1290, 1400, ban * (1 - o))} light={light} />}
+    {cap && T < c.talk && <Sub cap={cap} T={T} y={mix(1290, 1500, ban * (1 - o))} light={light} />}
     <End c={c} th={{bg: <AbsoluteFill style={{background: `radial-gradient(ellipse at 50% 35%, #17896A, ${C.deep} 70%)`}}><svg width={1080} height={1920} style={{position: 'absolute'}}>{[330, 520, 720, 940].map((r, k) => <circle key={r} cx={540} cy={820} r={r + 12 * Math.sin(T * 1.3 + k)} fill="none" stroke={C.yel} strokeWidth={3} opacity={0.2} />)}</svg></AbsoluteFill>, ink: '#fff', ac: C.cream, acInk: C.ink, big: {...SER, color: C.lemon}, txt: SAN, radius: 60, nameSize: 138}} />
   </AbsoluteFill>;
 };
