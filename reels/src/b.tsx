@@ -72,17 +72,19 @@ const Burst: React.FC<{x: number; y: number; r: number; c: string; rot: number; 
 export const Kollazh: React.FC<{c: Ctx}> = ({c}) => {
   const {T, P, cap, ban} = c, st = Math.floor(T * 7), j = (k: number, a: number) => Math.sin(st * 2.1 + k) * a, bg = COL[(P.n + c.si) % 4], bg2 = COL[(P.n + c.si + 2) % 4], K = '#17130F';
   const wd = last(P, T, ['word']), word = wd && T < wd.t + 4.2 ? wd.v : null, tt = !word, text = word || P.title.toUpperCase(), t0 = word ? wd!.t : -0.5, a = e(T, t0 - 0.05, 0.3, BACK), pop = c.si ? e(c.ss, -0.08, 0.32, BACK) : 1;
+  const fc = c.F[c.si], k0 = Math.min(0.95, 745 / (990 - fc.y0 + 0.42 * fc.h)); // shoulders end under the torn paper, hair stays below the headline
+  const cs = cap ? fitBox(cap.p.map((w) => w.x).join(' '), 860, 360, 92, 0.66, 1.22) : 74;
   const fs = tt ? fitBox(text, 900, 230, 128, 0.9, 1.02) : fit(text, 900, 220, 0.93);
   return <AbsoluteFill style={{background: bg, overflow: 'hidden'}}>
     <svg width={1080} height={1920} style={{position: 'absolute'}}><defs><pattern id="h" width="34" height="34" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="17" cy="17" r="8" fill={K} opacity=".16" /></pattern></defs>
       <Burst x={540 + (c.si % 2 ? 150 : -150)} y={760} r={560} c={bg2} rot={st * 3} n={16} /><circle cx={c.si % 2 ? 180 : 900} cy={900} r={330} fill="url(#h)" /></svg>
     <div style={{position: 'absolute', left: 60, top: 196, width: 960, height: 250, display: 'flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center', fontFamily: 'Dela', fontSize: fs, lineHeight: 1.02, letterSpacing: -2, color: K, transform: `scale(${0.4 + 0.6 * a}) rotate(${j(1, 0.8) - 2}deg)`, opacity: Math.min(1, a * 3)}}>{text}</div>
     <div style={{position: 'absolute', left: 0, top: 0, transformOrigin: '540px 1200px', transform: `translateY(${(1 - pop) * 260}px) rotate(${j(4, 0.5)}deg)`, filter: 'drop-shadow(14px 16px 0 rgba(23,19,15,.28))'}}>
-      <Foot c={c} w={1080} h={1190} fx={540} fy={1190 - 990 * 0.92 + 450 * 0.92} s={0.92} push={0.02} ph={990} mov free filter="contrast(1.06) saturate(1.05) brightness(1.05)" /></div>
+      <Foot c={c} w={1080} h={1190} fx={540} fy={1172 - (990 - fc.cy) * k0} s={k0 / mix(c.shot.z, 1, ban)} push={0.02} ph={990} mov free filter="contrast(1.06) saturate(1.05) brightness(1.05)" /></div>
     <div style={{position: 'absolute', left: -40, top: 1120, width: 1160, height: 900}}><Torn w={1160} h={900} seed={c.si + 1} /></div>
-    {cap && <div style={{position: 'absolute', left: 80, width: 890, top: 1180, transform: `rotate(${-1.2 + j(2, 0.25)}deg)`, fontFamily: 'Rubik', fontWeight: 800, fontSize: ban > 0.1 ? 52 : 74, lineHeight: 1.22, letterSpacing: -1.5, color: K}}>
+    {cap && <div style={{position: 'absolute', left: 80, width: 890, top: 1180, transform: `rotate(${-1.2 + j(2, 0.25)}deg)`, fontFamily: 'Rubik', fontWeight: 800, fontSize: ban > 0.1 ? 52 : cs, lineHeight: 1.22, letterSpacing: -1.5, color: K}}>
       <Words c={cap} T={T} d={0.18} gap={17} base={{}} acc={{background: bg, padding: '0 14px', marginLeft: -6, transform: 'rotate(-1.5deg)'}} anim={(q) => ({opacity: Math.min(1, q * 2)})} /></div>}
-    {ban > 0 && <div style={{position: 'absolute', left: 80, top: 1318, width: 880, display: 'flex', alignItems: 'center', gap: 28, transform: `translateY(${(1 - ban) * 700}px) rotate(${1.5 + (1 - ban) * 14}deg)`}}><Cover w={470} style={{border: '10px solid #fff', boxShadow: '0 12px 26px rgba(0,0,0,.35)'}} /><div style={{fontFamily: 'Dela', fontSize: 40, lineHeight: 1.12, color: K}}>Весь подкаст на YouTube</div></div>}
+    {ban > 0 && <div style={{position: 'absolute', left: 80, top: 1318, width: 880, display: 'flex', alignItems: 'center', gap: 28, transform: `translateY(${(1 - ban) * 700}px) rotate(${1.5 + (1 - ban) * 14}deg)`}}><Cover w={560} style={{border: '10px solid #fff', boxShadow: '0 12px 26px rgba(0,0,0,.35)'}} /><div style={{fontFamily: 'Dela', fontSize: 40, lineHeight: 1.12, color: K}}>Весь подкаст на YouTube</div></div>}
     <End c={c} th={{bg: <AbsoluteFill style={{background: COL[P.n % 4], overflow: 'hidden'}}><svg width={1080} height={1920}><Burst x={540} y={860} r={900} c={COL[(P.n + 2) % 4]} rot={st * 2} n={18} /></svg></AbsoluteFill>, ink: K, ac: '#FFFDF7', acInk: K, big: {fontFamily: 'Dela', letterSpacing: -4}, txt: {fontFamily: 'Rubik', fontWeight: 700}, radius: 18, from: 'scale', rot: -2, nameSize: 124, coverStyle: {border: '12px solid #fff', boxSizing: 'border-box'}}} />
   </AbsoluteFill>;
 };

@@ -13,7 +13,7 @@ export const Kino: React.FC<{c: Ctx}> = ({c}) => {
   const cy = T < 3.3 ? 1390 : mix(1230, 1370, ban);
   return <AbsoluteFill style={{background: '#070605'}}>
     <div style={{position: 'absolute', inset: 0, transform: `translateY(${ty}px)`}}>
-      <Foot c={c} w={1080} h={mix(1920, 1400, ban)} fx={540} fy={mix(575, 420, ban)} s={mix(1.2, 0.87, ban)} push={mix(0.07, 0.02, ban)} filter="contrast(1.08) saturate(.78) sepia(.16) brightness(.97)" />
+      <Foot c={c} w={1080} h={mix(1920, 1400, ban)} fx={540} fy={mix(575, 420, ban)} s={mix(1.2, 0.87, ban)} push={mix(0.07, 0.02, ban)} filter="contrast(1.06) saturate(.96) sepia(.05) brightness(1.05)" />
       <AbsoluteFill style={{background: 'radial-gradient(ellipse 85% 60% at 50% 32%, rgba(0,0,0,0) 45%, rgba(8,5,2,.55) 100%)'}} />
       <AbsoluteFill style={{background: 'linear-gradient(rgba(10,6,3,0) 48%, rgba(10,6,3,.72) 74%, rgba(10,6,3,.9))'}} />
     </div>
@@ -26,7 +26,7 @@ export const Kino: React.FC<{c: Ctx}> = ({c}) => {
       <div style={{height: 2, background: GOLD, width: 300 * e(T, 0.3, 1.2), margin: '26px auto 0'}} /></div>}
     {cap && <div style={{position: 'absolute', left: 110, width: 860, top: cy, textAlign: 'center', fontFamily: 'LoraI', fontStyle: 'italic', fontWeight: 600, fontSize: 60, lineHeight: 1.26, color: CR, textShadow: '0 2px 6px rgba(0,0,0,.9), 0 0 40px rgba(0,0,0,.7)', opacity: e(T, cap.t - 0.05, 0.3)}}>
       <Words c={cap} T={T} base={{}} acc={{color: GOLD}} gap={14} /></div>}
-    {on > 0 && cd && <AbsoluteFill style={{background: '#070605', opacity: on, justifyContent: 'center', alignItems: 'center'}}>
+    {on > 0 && cd && <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 45%, #3A2614, #1A1009 70%)', opacity: on, justifyContent: 'center', alignItems: 'center'}}>
       <div style={{fontFamily: 'Prata', whiteSpace: 'pre', textAlign: 'center', color: CR, fontSize: fit(cd.v, 880, 132, 0.6), lineHeight: 1.22, letterSpacing: mix(10, 0, e(T, cd.t, 2)), transform: `scale(${1 + 0.03 * (T - cd.t)})`}}>{cd.v}</div>
       <div style={{width: 220 * e(T, cd.t + 0.1, 0.9), height: 2, background: GOLD, marginTop: 44}} /></AbsoluteFill>}
     <Bars /><Grain T={T} o={0.16} />

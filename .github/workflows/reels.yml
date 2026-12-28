@@ -38,7 +38,7 @@ jobs:
       - name: picture
         run: |
           cp plate/* reels/public/ && cat plate/faces.json && python3 -c "import json;json.dump(dict(plan=json.load(open('reels/plans/$R.json')),faces=json.load(open('plate/faces.json'))),open('reels/props.json','w'))"
-          cd reels && time npx remotion render src/index.tsx reel ../silent.mp4 --props=props.json --codec=h264 --crf=17 --pixel-format=yuv420p --color-space=bt709 --concurrency=100% --muted --offthreadvideo-cache-size-in-bytes=1500000000 --timeout=120000 --log=warn
+          cd reels && time npx remotion render src/index.tsx reel ../silent.mp4 --props=props.json --codec=h264 --crf=19 --pixel-format=yuv420p --color-space=bt709 --concurrency=100% --muted --offthreadvideo-cache-size-in-bytes=1500000000 --timeout=120000 --log=warn
       - name: sound
         run: |
           gh release download reels -p voice.flac && python3 reels/mix.py $R voice.flac mix.wav
