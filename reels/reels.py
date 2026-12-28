@@ -42,6 +42,8 @@ R={
 "most":Q(file="Почему_мы_возвращаемся_в_боль",st="risunok",title="Почему мы снова\nвозвращаемся\nв боль?",segs=[(1265.90,1271.23),(1272.73,1278.65),(1282.03,1308.55)],
   cut=["дверь или, я не знаю, откроет-"],mute=["опять","вот"],fix={"через этот-- дверь или, я не знаю, откроет-":"через этот мост,"},acc=["разрушает","энергию","дорогу","неизвестность","боится","боль"],
   ev=[("для ума очень","sc","energy"),("тратить лишнюю","ph",0),("Потом он","off",0),("дорогу разрисовал","sc","road"),("и он знает","off",0),("перепрыгнет","sc","bridge"),("Там неизвестность,","ph",0),("он боится","ph",1),("Поэтому он застревает","off",0),("боль застревать","sc","loop"),("чем в неизвестность","ph",0),("Приходите на","off",0)],ban="Поэтому он застревает"),
+"zhizn":Q(file="Вот_это_и_есть_жизнь_чистый_монтаж",st="chisto",title="Вот это и есть жизнь",segs=[(1978.87,1995.75),(1996.27,2024.53)],
+  cut=["Это значит, знаешь,"],ev=[("Поэтому я когда","up",0),("в моменте я вот","up",1)],nocta=1),
 "smm":Q(file="Почему_вас_снова_подводят",st="kinetika",title="Почему вас\nснова и снова\nподводят",segs=[(895.13,935.85),(942.57,960.93)],
   cut=[],mute=["что-то такое сделала.","вообще","оказывается,","То есть","вот","да,"],fix={"с третьего":""},acc=["подвел","подвела","пропала","скопировала","обманет","минус","портятся","страха","перепрошить","условия","хорошо"],
   ev=[("Второй раз она","slab","2"),("Третий","slab","3"),("с четвертым уже","slab","4"),("То есть я","slab","СТОП"),("все будет хорошо.","slab","ВСЁ БУДЕТ\nХОРОШО")],ban="То есть я должна"),
@@ -118,5 +120,5 @@ R={
 }
 for i,(k,r) in enumerate(R.items()): r["id"]=k
 # order in the folder: styles alternate, strongest first
-ORDER="moment opozdal shamany dochki tsennost razvod dofamin vina pri_detyah kaif telefon krik skazka stress poltorasta intuitsiya pizhama trio dengi lichnost planka gorlo kopaet smm meditatsii desyat granitsy telo programma ne_otvetil most nuzhen posuda reshetka rulit".split()
+ORDER="moment opozdal shamany dochki tsennost razvod dofamin vina pri_detyah kaif telefon krik skazka stress poltorasta intuitsiya pizhama trio dengi lichnost planka gorlo kopaet smm meditatsii desyat granitsy telo programma ne_otvetil most nuzhen posuda reshetka rulit zhizn".split()
 assert sorted(ORDER)==sorted(R),set(ORDER)^set(R)

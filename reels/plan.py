@@ -23,7 +23,7 @@ def find(seq,p,start=0,prefix=False):
         if all(seq[i+j]==p[j] or (prefix and seq[i+j].startswith(p[j])) for j in range(len(p))): return i,i+len(p)
     return None
 STY=dict(kino=dict(cut=(6.5,11),chars=44,pause=1.3,z=[1.0,1.14,1.05]),zhurnal=dict(cut=(6,10),chars=46,pause=1.0,z=[1.0,1.1]),kinetika=dict(cut=(2.2,4.2),chars=18,pause=.6,z=[1.0,1.32,1.12,1.5]),
-  tetrad=dict(cut=(5,9),chars=40,pause=.9,z=[1.0,1.1]),chat=dict(cut=(7,12),chars=52,pause=.9,z=[1.0,1.12]),kollazh=dict(cut=(3.5,6.5),chars=26,pause=.7,z=[1.0,1.16]),chertezh=dict(cut=(5,9),chars=40,pause=.8,z=[1.0,1.12]),risunok=dict(cut=(4,7),chars=19,pause=.6,z=[1.0,1.14]))
+  tetrad=dict(cut=(5,9),chars=40,pause=.9,z=[1.0,1.1]),chat=dict(cut=(7,12),chars=52,pause=.9,z=[1.0,1.12]),kollazh=dict(cut=(3.5,6.5),chars=26,pause=.7,z=[1.0,1.16]),chertezh=dict(cut=(5,9),chars=40,pause=.8,z=[1.0,1.12]),chisto=dict(cut=(4.5,8.5),chars=17,pause=1.2,z=[1.17,1.0]),risunok=dict(cut=(4,7),chars=19,pause=.6,z=[1.0,1.14]))
 YO={w.replace("ё","е"):w for w in "живём идёт ребёнок ребёнка ребёнку ещё её моё неё своё твоё вернёт вернёшь придёт начнёт начнётся ушёл пришёл подвёл подвёдет серьёзная серьёзно тяжёлое зовёт поймёт даём посмотрим надоест берёшь живёт живёшь тёплые идёшь войдёт бьёт твоём своём моём поймём сядем зажмём придёшь отберут вдохнём чём нём трём объём начнём войдём пойдёт включённая учёные решёт решётку придёт щёлкнет чётко проживёт устаём растёт".split()}
 END=10.4; BAN=4.8; warn=[]
 def build(r):
@@ -85,7 +85,7 @@ def build(r):
         for i in range(j-1,-1,-1):
             L+=len(cw[i]["w"])+1
             if L>M and i<j-1: break
-            if i<j-1 and (cw[i]["w"].rstrip("»“")[-1] in ".?!" or cw[i]["cta"]!=cw[i+1]["cta"] or cw[i+1]["t0"]-cw[i]["t1"]>1.3): break
+            if i<j-1 and ((r["st"]=="chisto" and cw[i]["w"][-1] in ",:") or cw[i]["w"].rstrip("»“")[-1] in ".?!" or cw[i]["cta"]!=cw[i+1]["cta"] or cw[i+1]["t0"]-cw[i]["t1"]>1.3): break
             e=cw[j-1]["w"].rstrip("»“"); hard=j==n or e[-1] in ".?!" or cw[j]["cta"]!=cw[j-1]["cta"]; d=cw[j-1]["t1"]-cw[i]["t0"]
             c=best[i]+(1-min(L/M,1))**2*(.4 if hard else 1)+(0 if hard else .12 if e[-1] in ",:…" else .7)+(1.4 if not hard and e.lower().strip("«„") in SM else 0)+(.8 if d<.5 else 0)+(1.2 if not hard and cw[j-1]["k"] and cw[j]["k"] else 0)+.12
             if c<best[j]: best[j]=c; prev[j]=i
@@ -106,11 +106,12 @@ def build(r):
     ctat=next((w["t0"] for w in words if w["cta"]),talk/FPS)-.12
     # ---- banner: on a sentence start, clear of full-screen events
     starts=[w["t0"] for i,w in enumerate(words) if i and (words[i-1]["w"][-1] in ".?!," or w["g"]!=words[i-1]["g"]) and not w["cta"]]
-    want=at(r["ban"]) or talk/FPS*.55; hard=[e["t"] for e in ev if e["k"] in("card","slab","word","say","chart","head","todo","list","check","strike","sc","ph")]
+    want=at(r.get("ban","") or words[0]["w"]) or talk/FPS*.55; hard=[e["t"] for e in ev if e["k"] in("card","slab","word","say","chart","head","todo","list","check","strike","sc","ph")]
     full=r["st"] in("kino","kinetika","risunok")
     def bad(t): return sum(1 for h in hard if (t-(2.2 if full else 1.4)<h<t+BAN-.1))*3+(5 if t+BAN>ctat-.3 else 0)+(5 if t<6 else 0)+abs(t-want)*.12
     bt=min(starts+[want],key=bad)
-    if bad(bt)>=3: warn.append(f"{rid}: banner conflict at {bt:.1f} (len {talk/FPS:.0f})")
+    if r["st"]=="chisto": bt=talk/FPS
+    elif bad(bt)>=3: warn.append(f"{rid}: banner conflict at {bt:.1f} (len {talk/FPS:.0f})")
     # ---- shots
     shots=[]; cam=2; k=0; lo,hi=S["cut"]; F=round
     bounds=[]
@@ -128,7 +129,7 @@ def build(r):
         cam=3-cam; z=S["z"][k%len(S["z"])]; k+=1
         shots.append(dict(o=a,n=b-a,cam=cam,m=round(m,4),f=F(camt(cam,m)*FPS),z=z))
     # very short shots: keep the camera of the previous one only when the sound is continuous
-    N=talk+F(END*FPS)
+    N=talk+F((7.0 if r["st"]=="chisto" else END)*FPS)
     seen=" ".join(p["x"] for c in caps for p in c["p"])
     return dict(id=rid,n=ORDER.index(rid)+1,file=f"{ORDER.index(rid)+1:02d}_{r['file']}",st=r["st"],title=r["title"],fps=FPS,frames=N,talk=talk,runs=runs,shots=shots,caps=caps,ev=ev,ban=[round(bt,3),BAN],cta=round(ctat,3),
         words=[dict(w=w["w"],t0=w["t0"],m=w["m"],sp=w["sp"]) for w in words],text=seen)

@@ -4,7 +4,7 @@ from concurrent.futures import ThreadPoolExecutor
 sys.path[:0]=[os.path.dirname(os.path.abspath(__file__)),os.getcwd()]
 import face2 as FR
 from lib import href, NET, CAM1, CAM2
-rid=sys.argv[1]; OUT=sys.argv[2]; P=json.load(open(f"reels/plans/{rid}.json")); CUT=P["st"]=="kollazh"; W,H=1920,1080; SZ=W*H*3; S=1.5; cv2.setNumThreads(1)
+rid=sys.argv[1]; OUT=sys.argv[2]; P=json.load(open(f"reels/plans/{rid}.json")); CUT=P["st"]=="kollazh"; W,H=1920,1080; SZ=W*H*3; S=1.5; CLEAN=P["st"]=="chisto"; PX=1920 if CLEAN else 1620; cv2.setNumThreads(1)
 X0={1:276,2:308}; PH=990 if CUT else 1620; URL={}
 def url(c):
     for k in range(5):
@@ -21,9 +21,10 @@ def fetch(s):
 if CUT:
     import onnxruntime as ort; model=ort.InferenceSession("rvm.onnx",providers=["CPUExecutionProvider"])
 def up(img):
+    if CLEAN: a=cv2.resize(img,(1920,1920),interpolation=cv2.INTER_LANCZOS4); return cv2.addWeighted(a,1.32,cv2.GaussianBlur(a,(0,0),1.9),-.32,0)
     a=cv2.resize(img[:int(PH/S)],None,fx=S,fy=S,interpolation=cv2.INTER_LANCZOS4); return cv2.addWeighted(a,1.38,cv2.GaussianBlur(a,(0,0),2.0),-.38,0)
 def finish(img,p,k,tone,alpha):
-    if p is not None: img=FR.retouch(img,p,shine=.70,lines=.62,k=k,tone=[tone] if tone is not None else None)
+    if p is not None: img=FR.retouch(img,p,shine=.55 if CLEAN else .70,lines=.38 if CLEAN else .62,k=k,tone=[tone] if tone is not None else None)
     a=up(img)
     if alpha is None: return a.tobytes()
     m=cv2.resize(alpha[:int(PH/S)],(a.shape[1],a.shape[0]),interpolation=cv2.INTER_CUBIC); m=np.clip((m-.12)/.76,0,1)
@@ -56,8 +57,8 @@ for i,s in enumerate(P["shots"]):
             for _ in range(5 if first else 1): _,a,*rec=model.run(None,dict(src=src,r1i=rec[0],r2i=rec[1],r3i=rec[2],r4i=rec[3],downsample_ratio=np.array([.35],np.float32)))
             first=False; al[j]=a[0,0]
     part=f"q{s['o']:06d}."+("mov" if CUT else "mp4"); parts.append(part)
-    enc=subprocess.Popen(["ffmpeg","-v","error","-y","-f","rawvideo","-pix_fmt","rgba" if CUT else "rgb24","-s",f"1620x{PH}","-r","25","-i","-","-vf",f"format={'gbrap' if CUT else 'gbrp'},lut3d=look{s['cam']}.cube"+("" if CUT else ",scale=out_color_matrix=bt709:out_range=tv,format=yuv420p")]
-        +(["-c:v","prores_ks","-profile:v","4444","-pix_fmt","yuva444p10le","-qscale:v","9","-vendor","apl0"] if CUT else ["-c:v","libx264","-preset","veryfast","-crf","13","-g","12"])+["-colorspace","bt709","-color_primaries","bt709","-color_trc","bt709",part],stdin=subprocess.PIPE)
+    enc=subprocess.Popen(["ffmpeg","-v","error","-y","-f","rawvideo","-pix_fmt","rgba" if CUT else "rgb24","-s",f"{PX}x{PX if CLEAN else PH}","-r","25","-i","-","-vf",f"format={'gbrap' if CUT else 'gbrp'},lut3d=look{s['cam']}.cube"+("" if CUT else ",scale=out_color_matrix=bt709:out_range=tv,format=yuv420p")]
+        +(["-c:v","prores_ks","-profile:v","4444","-pix_fmt","yuva444p10le","-qscale:v","9","-vendor","apl0"] if CUT else ["-c:v","libx264","-preset","veryfast","-crf","10" if CLEAN else "13","-g","12"])+["-colorspace","bt709","-color_primaries","bt709","-color_trc","bt709",part],stdin=subprocess.PIPE)
     Q=[]
     for j,f in enumerate(F):
         Q.append(pool.submit(finish,f,pts[j],k,tone,al[j]))

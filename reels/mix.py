@@ -25,12 +25,14 @@ def hat(d=.06): return nz_(d,6000,12000)*np.exp(-tt(d)*60)
 def clap(d=.18): return nz_(d,900,3200)*np.exp(-tt(d)*24)
 def whoosh(d=.55): x=nz_(d,300,3400); k=np.linspace(0,1,len(x)); return x*np.sin(np.pi*k**1.4)**2
 def pop_(n=84): t=tt(.12); return np.sin(2*np.pi*(hz(n)*t+60*t*t*8))*np.exp(-t*34)
-PR={"kino":[(45,57,60,64),(41,53,57,60),(48,55,60,64),(43,55,59,62)],"zhurnal":[(50,57,60,65,69),(43,53,59,62,65),(48,55,59,64,67),(45,55,60,64,67)],"kinetika":[(45,57,60,64),(45,57,60,64),(41,53,57,60),(43,55,59,62)],
+PR={"chisto":[(45,57,60,64,67),(41,57,60,64,69),(48,55,60,64,67),(43,55,59,62,69)],"kino":[(45,57,60,64),(41,53,57,60),(48,55,60,64),(43,55,59,62)],"zhurnal":[(50,57,60,65,69),(43,53,59,62,65),(48,55,59,64,67),(45,55,60,64,67)],"kinetika":[(45,57,60,64),(45,57,60,64),(41,53,57,60),(43,55,59,62)],
 "tetrad":[(48,60,64,67),(43,59,62,67),(45,57,60,64),(41,57,60,65)],"chat":[(41,57,60,64,67),(40,55,59,62,67),(45,55,60,64,67),(43,53,57,60,64)],"kollazh":[(43,55,59,62,65),(48,55,58,64),(43,55,59,62,65),(50,54,60,66)],"risunok":[(48,60,64,67),(45,57,60,64),(41,57,60,65),(43,59,62,67)],"chertezh":[(50,57,62,65),(46,58,62,65),(41,57,60,65),(48,55,60,64)]}[st]
-BPM=dict(kino=60,zhurnal=92,kinetika=112,tetrad=104,chat=78,kollazh=106,chertezh=100,risunok=88)[st]+int(rng.integers(-3,4)); b=60/BPM; bar=4*b; t=0.; i=0
+BPM=dict(chisto=66,kino=60,zhurnal=92,kinetika=112,tetrad=104,chat=78,kollazh=106,chertezh=100,risunok=88)[st]+int(rng.integers(-3,4)); b=60/BPM; bar=4*b; t=0.; i=0
 while t<D:
     ch=[n+key for n in PR[i%4]]; hi=ch[1:]
-    if st=="kino":
+    if st=="chisto":
+        add(m,pad(ch,bar,2.7),t,.42); [add(m,keys(hi[q%len(hi)]+(12 if q<4 else 0),3.4,.35),t+x*b,.15,.35*(-1)**j) for j,(x,q) in enumerate(((0,0),(1,2),(1.5,3),(2.5,1),(3,2)))]; add(m,keys(ch[0],4,.2),t,.16)
+    elif st=="kino":
         add(m,pad(ch,bar),t,.5); [add(m,keys(hi[int(q)]+12,3.2,.3),t+x*b,.10,.5*(-1)**int(x)) for x,q in zip((0,1.5,3),rng.integers(0,len(hi),3))]
     elif st=="zhurnal":
         [add(m,keys(n,2.2,.8),t+x,.11,.3) for n in hi for x in(0,2.5*b)]; add(m,bass(ch[0]-12 if ch[0]>45 else ch[0],.9*b),t,.32); add(m,bass(ch[0]+7-12,.6*b),t+2*b,.24); [add(m,hat(),t+x*b,.05) for x in(1,1.66,3,3.66)]
@@ -63,14 +65,17 @@ for q in P["ev"]:
     elif k=="sc": add(fx,whoosh(.4),T-.15,.05); [add(fx,mar(n+key,.6),T+.08+j*.09,.07) for j,n in enumerate((72,76,79))]
     elif k=="ph": add(fx,pop_(76),T,.12); add(fx,mar(67+key),T+.05,.08)
     elif k in("head","list","art"): add(fx,whoosh(.4),T-.15,.05)
-bt=P["ban"][0]; add(fx,whoosh(),bt-.2,.06); [add(fx,keys(n+key,1.4,.3),bt+.1+j*.08,.05) for j,n in enumerate((72,76,79))]
-for a in(TK,TK+5.3): add(fx,whoosh(),a-.3,.08); [add(fx,keys(n+key,2,.3),a+.1+j*.09,.07) for j,n in enumerate((67,72,76))]
+bt=P["ban"][0]+(999 if st=="chisto" else 0); add(fx,whoosh(),bt-.2,.06); [add(fx,keys(n+key,1.4,.3),bt+.1+j*.08,.05) for j,n in enumerate((72,76,79))]
+for a in(() if st=="chisto" else (TK,TK+5.3)): add(fx,whoosh(),a-.3,.08); [add(fx,keys(n+key,2,.3),a+.1+j*.09,.07) for j,n in enumerate((67,72,76))]
 if st=="kinetika": m=m; 
-ir=rng.standard_normal((int(1.4*SR),2))*np.exp(-np.arange(int(1.4*SR))/SR*4.5)[:,None]; ir/=np.sqrt((ir**2).sum(0)); L=len(m)+len(ir); wet=dict(kino=.5,kinetika=.08,kollazh=.12).get(st,.2)
+ir=rng.standard_normal((int(1.4*SR),2))*np.exp(-np.arange(int(1.4*SR))/SR*4.5)[:,None]; ir/=np.sqrt((ir**2).sum(0)); L=len(m)+len(ir); wet=dict(chisto=.55,kino=.5,kinetika=.08,kollazh=.12).get(st,.2)
 hall=lambda x:(x+wet*np.fft.irfft(np.fft.rfft(x,L,axis=0)*np.fft.rfft(ir,L,axis=0),L,axis=0)[:len(x)])[:N]
 m=hall(m); fx=hall(fx); m*=db(-20)/np.sqrt(np.mean(m**2)); T=np.arange(N)/SR
-bed=dict(kinetika=-22,kollazh=-22.5,kino=-23).get(st,-23.5); w=int(.35*SR); cs=np.cumsum(np.pad(v**2,(w//2+1,w-w//2-1+1))); lv=np.sqrt(np.maximum(cs[w:]-cs[:-w],0)[:N]/w); duck=1+.7*(1-np.clip(lv/.05,0,1))
-g=db(bed)*duck; end=np.clip((T-TK+.25)/.7,0,1); g=g*(1-end)+db(-3.5)*end; g*=np.clip(T/.25,0,1)*np.clip((D-T)/1.4,0,1); mix=v[:,None]+m*g[:,None]+fx*.8
+bed=dict(chisto=-21,kinetika=-22,kollazh=-22.5,kino=-23).get(st,-23.5); w=int(.35*SR); cs=np.cumsum(np.pad(v**2,(w//2+1,w-w//2-1+1))); lv=np.sqrt(np.maximum(cs[w:]-cs[:-w],0)[:N]/w); duck=1+.7*(1-np.clip(lv/.05,0,1))
+g=db(bed)*duck
+for q in P["ev"]:
+    if q["k"]=="up": g=g*(1+(.35 if q["v"]==0 else .5)*np.clip((T-q["t"]+.5)/1.8,0,1))      # the music opens up on the turns of the thought
+end=np.clip((T-TK+.25)/.7,0,1); g=g*(1-end)+db(-8 if st=="chisto" else -3.5)*end; g*=np.clip(T/.25,0,1)*np.clip((D-T)/1.4,0,1); mix=v[:,None]+m*g[:,None]+fx*.8
 F=["ffmpeg","-hide_banner","-nostats","-y","-f","f32le","-ar",str(SR),"-ac","2","-i","-"]; lim="acompressor=threshold=-12dB:ratio=2.5:attack=5:release=110:knee=5,"; L2=",alimiter=limit=0.80:attack=4:release=60:level=false"
 def lufs(af,x): return float(re.findall(r"I:\s+(-?[\d.]+) LUFS",subprocess.run(F+["-af",af+",ebur128","-f","null","-"],input=x.astype(np.float32).tobytes(),capture_output=True).stderr.decode())[-1])
 G=6.
