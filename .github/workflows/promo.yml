@@ -1,0 +1,62 @@
+name: promo
+on: {push: {branches: [promo], paths: ['promo/**', '.github/workflows/promo.yml']}}
+permissions: {contents: write}
+concurrency: {group: promo, cancel-in-progress: true}
+env: {GH_TOKEN: '${{ github.token }}'}
+defaults: {run: {working-directory: promo}}
+jobs:
+  prep:
+    runs-on: ubuntu-latest
+    outputs: {m: '${{ steps.a.outputs.m }}', mode: '${{ steps.a.outputs.mode }}'}
+    steps:
+      - uses: actions/checkout@v4
+      - id: a
+        run: |
+          MODE=$(cat mode.txt); echo "mode=$MODE" >> $GITHUB_OUTPUT
+          python3 - "$MODE" >> $GITHUB_OUTPUT <<'P'
+          import json,sys
+          print("m="+json.dumps([dict(l=l,a=a,b=b) for l in ("ru","kk") for a,b in ([[0,0]] if sys.argv[1]=="stills" else json.load(open(f"src/plan_{l}.json"))["chunks"])]))
+          P
+  piece:
+    needs: prep
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy: {fail-fast: false, matrix: {x: '${{ fromJSON(needs.prep.outputs.m) }}'}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libgl1 libegl1 libgles2 libnss3 libatk1.0-0 libgbm1 libasound2t64 libxrandr2 libxkbcommon0 libxfixes3 libxcomposite1 libxdamage1 libatk-bridge2.0-0 libpango-1.0-0 libcairo2 libcups2 && pip install -q mediapipe opencv-python-headless numpy pillow && curl -sSfL https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task -o face_landmarker.task
+      - run: python3 lut_${{ matrix.x.l }}.py && npm install --no-audit --no-fund remotion@4.0.526 @remotion/cli@4.0.526 @remotion/fonts@4.0.526 react@19 react-dom@19 && npx remotion browser ensure && npx remotion bundle src/index.tsx --public-dir=public --out-dir=bundle --log=error
+      - name: stills
+        if: needs.prep.outputs.mode == 'stills'
+        run: |
+          mkdir -p st; for f in $(python3 picks.py ${{ matrix.x.l }} x); do
+            npx remotion render bundle ${{ matrix.x.l }} ov.mov --frames=$f-$f --codec=prores --prores-profile=4444 --image-format=png --pixel-format=yuva444p10le --muted --log=error --color-space=bt709
+            python3 worker.py ${{ matrix.x.l }} $f $((f+1)) one.mp4 && ffmpeg -v error -y -i one.mp4 -frames:v 1 st/$(printf %05d $f).png; rm -rf p; done
+          ffmpeg -v error -y -pattern_type glob -i 'st/*.png' -vf scale=960:-2,tile=4x7:padding=6 -frames:v 1 -q:v 3 st_${{ matrix.x.l }}.jpg
+      - name: video
+        if: needs.prep.outputs.mode != 'stills'
+        run: |
+          npx remotion render bundle ${{ matrix.x.l }} ov.mov --frames=${{ matrix.x.a }}-$(( ${{ matrix.x.b }} - 1 )) --codec=prores --prores-profile=4444 --image-format=png --pixel-format=yuva444p10le --muted --concurrency=100% --log=error --color-space=bt709
+          python3 worker.py ${{ matrix.x.l }} ${{ matrix.x.a }} ${{ matrix.x.b }} v_${{ matrix.x.l }}_$(printf %05d ${{ matrix.x.a }}).mp4
+      - uses: actions/upload-artifact@v4
+        with: {name: 'x_${{ matrix.x.l }}_${{ matrix.x.a }}', path: "promo/st_*.jpg\npromo/v_*.mp4", retention-days: 5}
+  final:
+    needs: [prep, piece]
+    if: needs.prep.outputs.mode != 'stills'
+    runs-on: ubuntu-latest
+    strategy: {matrix: {l: [ru, kk]}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {pattern: 'x_${{ matrix.l }}_*', merge-multiple: true, path: promo/in}
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; for f in in/v_*.mp4; do echo "file '$f'"; done > l.txt; cat l.txt
+          ffmpeg -v error -y -f concat -safe 0 -i l.txt -i sound_${{ matrix.l }}.flac -map 0:v -map 1:a -c:v copy -c:a aac -b:a 320k -movflags +faststart Intensive_${{ matrix.l }}.mp4
+          ffprobe -v error -count_packets -show_entries stream=codec_type,nb_read_packets,duration,bit_rate,width,height -of compact Intensive_${{ matrix.l }}.mp4
+          python3 -c "import json;print('PLAN',json.load(open('src/plan_${{ matrix.l }}.json'))['frames'])"
+          ffmpeg -hide_banner -nostats -i Intensive_${{ matrix.l }}.mp4 -vf blackdetect=d=0.3:pix_th=0.06,freezedetect=n=0.0005:d=1 -af ebur128=peak=true -f null - 2>&1 | grep -E 'black_start|freeze_|I:|Peak:|LRA:' || true
+          ffmpeg -v error -y -i Intensive_${{ matrix.l }}.mp4 -vf "fps=1/2,scale=480:-2,tile=8x8:padding=4" -frames:v 1 -q:v 3 sheet_${{ matrix.l }}.jpg
+          gh release create promo --title "Интенсив: видео для сайта" --notes "Рабочие файлы" 2>/dev/null || true
+          gh release upload promo Intensive_${{ matrix.l }}.mp4 sheet_${{ matrix.l }}.jpg --clobber
