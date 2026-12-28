@@ -18,18 +18,17 @@ const mix = (a: number, b: number, k: number) => a + (b - a) * k;
 const TEL = '+7 700 355 70 41';
 
 const TX = {
-  ru: {disp: 'Unbounded', dw: 800, ds: 1, hand: 'Marck', hw: 400, hs: 1, over: 'Онлайн-интенсив', name: ['Душа,', 'ум, тело'], full: 'Душа, ум, тело', sub: 'для тех, кто хочет жить от души', date: '3 января, онлайн',
-    who: 'Айша Аятхановна', role: 'доктор, онкогинеколог, маммолог, психолог',
-    list: ['Интенсив для вас, если', ['много работаете, а денег больше не становится', 'здоровье уже не выдерживает', 'всё перепробовали, а ответа нет']],
-    nums: [['15', 'лет поиска'], ['150', 'миллионов вложено в этот путь']], cage: ['Что даст интенсив', ['страх', 'вина', 'обиды', 'тревога', 'сомнения'], 'Душе снова есть чем дышать'],
-    triad: ['Когда всё на своих местах', [['Душа', 'ведёт'], ['Ум', 'исполняет'], ['Тело', 'делает']]],
-    come: 'Приходите на интенсив', gives: ['Понять, где вы застряли в уме', 'Убрать решётки страха и вины', 'Услышать свою душу и жить от неё'], ask: 'Напишите в WhatsApp', word: 'слово «ИНТЕНСИВ»', tail: 'и получите полную информацию'},
-  kk: {disp: 'Mont', dw: 900, ds: 1.1, hand: 'Caveat', hw: 700, hs: 1.12, over: 'Онлайн-интенсив', name: ['Жан,', 'ақыл, тән'], full: 'Жан, ақыл, тән', sub: 'жан қалауымен өмір сүргісі келетіндерге', date: '3 қаңтар, онлайн',
-    who: 'Айша Аятханқызы', role: 'дәрігер, онкогинеколог, маммолог, психолог',
-    list: ['Интенсив сізге керек, егер', ['ісіңіз бір орында тұрып қалса', 'шаршасаңыз, күшіңіз қалмаса', 'бәрін өзіңіз бақылауға мәжбүр болсаңыз', 'енді не істеріңізді білмесеңіз']],
-    nums: [], cage: ['Интенсивте не істейміз', ['қорқыныш', 'үрей', 'кінә', 'өкпе', 'күмән'], 'Жанға жол ашамыз'],
-    triad: ['Бәрі өз орнында болғанда', [['Жан', 'басқарады'], ['Ақыл', 'орындайды'], ['Тән', 'қозғалады']]],
-    come: 'Интенсивке келіңіз', gives: ['Ақылдың түрмесінен шығу', 'Қорқыныш пен өкпе-ренішті босату', 'Жаныңызды тыңдап өмір сүру'], ask: 'WhatsApp-қа жазыңыз:', word: '«ИНТЕНСИВ»', tail: 'және толық ақпарат алыңыз'},
+  ru: {disp: 'Unbounded', dw: 800, ds: 1, hand: 'Marck', hw: 400, hs: 1, over: 'Онлайн-интенсив', name: ['Душа,', 'ум, тело'], full: 'Душа, ум, тело', sub: 'для тех, кто хочет жить от души', date: '3 января, онлайн', logo: ['АЙША', 'Аятхановна', 'УМ · ДУША · ТЕЛО'],
+    come: 'Приходите на интенсив', gives: ['Понять, где вы застряли в уме', 'Убрать решётки страха и вины', 'Услышать свою душу и жить от неё'], ask: ['Хотите участвовать?', 'Напишите в WhatsApp'], tail: 'и получите от меня полную информацию',
+    list: ['Кому нужен интенсив', [['work', 'Работаете без остановки,', 'а денег больше не становится'], ['heart', 'Здоровье сдаёт', 'раньше, чем дела'], ['maze', 'Всё перепробовали,', 'а ответа так и нет']]],
+    mind: ['Кто у вас руководит?', 'ум', 'душа', 'отличный исполнитель', 'руководитель'], cage: ['Как выйти из ума', ['страх', 'вина', 'обиды', 'тревога', 'сомнения'], 'Душа снова живёт'],
+    triad: ['Когда душе дают вдох', [['Душа', 'ведёт'], ['Ум', 'исполняет'], ['Тело', 'делает']]]},
+  kk: {disp: 'Mont', dw: 900, ds: 1.1, hand: 'Caveat', hw: 700, hs: 1.12, over: 'Онлайн-интенсив', name: ['Жан,', 'ақыл, тән'], full: 'Жан, ақыл, тән', sub: 'жан қалауымен өмір сүргісі келетіндерге', date: '3 қаңтар, онлайн', logo: ['АЙША', 'Аятханқызы', 'АҚЫЛ · ЖАН · ТӘН'],
+    come: 'Интенсивке келіңіз', gives: ['Ақылдың түрмесінен шығу', 'Қорқыныш пен өкпе-ренішті босату', 'Жаныңызды тыңдап өмір сүру'], ask: ['Қатысқыңыз келе ме?', 'WhatsApp-қа жазыңыз'], tail: 'және толық ақпарат алыңыз',
+    list: ['Интенсив кімге керек?', [['work', 'Бизнес бір орында', 'тұрып қалды'], ['battery', 'Шаршадыңыз,', 'күшіңіз қалмады'], ['eye', 'Бәрін өзіңіз', 'бақылап жүрсіз'], ['maze', 'Не істеріңізді', 'білмейсіз']]],
+    areas: ['Қай жерде қиын?', [['pair', 'Қарым-қатынаста', ''], ['coin', 'Бизнесте, ақшада', ''], ['mirror', 'Өзімді жоғалтып алдым', '']]],
+    mind: ['Кім басқаруы керек?', 'ақыл', 'жан', 'орындаушы, көмекші', 'басшы'], cage: ['Интенсивте не істейміз?', ['қорқыныш', 'үрей', 'кінә', 'өкпе', 'күмән'], 'Жан босайды'],
+    triad: ['', []]},
 } as const;
 type X = any;
 
@@ -67,63 +66,127 @@ const Title: React.FC<{T: number; D: number; tx: X}> = ({T, D, tx}) => <Absolute
   </AbsoluteFill>
   <AbsoluteFill style={{background: CREAM, opacity: 0.6 * (1 - e(T, 0, 0.3))}} /><AbsoluteFill style={{background: NIGHT, opacity: e(T, D - 0.3, 0.28, IO)}} />
 </AbsoluteFill>;
+const Logo: React.FC<{s: number; T: number; tx: X}> = ({s, T, tx}) => { const kk = tx.disp === 'Mont'; return <div style={{position: 'relative', width: 640 * s, height: 320 * s}}>
+  <div style={{position: 'absolute', left: 0, top: 0, width: 640 * s, display: 'flex', justifyContent: 'center', fontFamily: 'Unbounded', fontWeight: 900, fontSize: 158 * s, lineHeight: 1.15, letterSpacing: -5 * s, color: CREAM}}>{tx.logo[0].split('').map((c: string, i: number) => { const q = e(T, i * 0.09, 0.7); return <span key={i} style={{display: 'inline-block', transform: `translateY(${(1 - q) * 70 * s}px)`, opacity: q}}>{c}</span>; })}</div>
+  <div style={{position: 'absolute', left: 0, width: 640 * s, top: (kk ? 108 : 118) * s, textAlign: 'center', fontFamily: tx.hand, fontWeight: tx.hw, fontSize: (kk ? 150 : 124) * s, lineHeight: 1.2, color: RED, whiteSpace: 'nowrap', transform: 'rotate(-5deg)', clipPath: `inset(-30% ${(1 - e(T, 0.35, 0.8, IO)) * 115 - 15}% -30% -10%)`}}>{tx.logo[1]}</div>
+  <div style={{position: 'absolute', left: 0, width: 640 * s, top: (kk ? 284 : 262) * s, textAlign: 'center', fontFamily: 'Onest', fontWeight: 600, fontSize: 27 * s, letterSpacing: 9 * s, color: CREAM, opacity: 0.92 * e(T, 0.9, 0.6)}}>{tx.logo[2]}</div></div>; };
+const Insta: React.FC<{s: number}> = ({s}) => <svg width={s} height={s} viewBox="0 0 24 24" fill="none" stroke={CREAM} strokeWidth={2}><rect x={3} y={3} width={18} height={18} rx={5.4} /><circle cx={12} cy={12} r={4.2} /><circle cx={17.2} cy={6.8} r={0.7} fill={CREAM} /></svg>;
 const End: React.FC<{T: number; D: number; tx: X}> = ({T, D, tx}) => {
-  const q = (a: number) => ({opacity: e(T, a, 0.6), transform: `translateY(${(1 - e(T, a, 0.8)) * 34}px)`}), pulse = 1 + 0.016 * Math.sin(Math.max(T - 4.5, 0) * 3.4) * e(T, 4.5, 1);
+  const q = (a: number) => ({opacity: e(T, a, 0.6), transform: `translateY(${(1 - e(T, a, 0.8)) * 34}px)`}), pulse = 1 + 0.018 * Math.sin(Math.max(T - 6, 0) * 3.4) * e(T, 6, 1);
   return <AbsoluteFill><Night T={T + 20} /><Threads T={T} calm={e(T, 0.5, 5, IO)} y={985} draw={e(T, 0, 2, IO)} amp={110} />
-    <div style={{position: 'absolute', left: 120, top: 120, width: 1000}}>
+    <div style={{position: 'absolute', left: 120, top: 116, width: 1040}}>
       <div style={{fontFamily: tx.hand, fontWeight: tx.hw, fontSize: 84 * tx.hs, color: GOLD, lineHeight: 1.1, ...q(0.2)}}>{tx.come}</div>
-      <div style={{fontFamily: tx.disp, fontWeight: tx.dw, fontSize: 102 * tx.ds, lineHeight: 1.15, letterSpacing: -4, whiteSpace: 'nowrap', color: CREAM, marginTop: 14, ...q(0.45)}}>{tx.full}</div>
-      <div style={{display: 'inline-block', marginTop: 26, background: RED, borderRadius: 14, padding: '10px 26px 13px', fontFamily: 'Onest', fontWeight: 700, fontSize: 44, color: CREAM, ...q(0.8)}}>{tx.date}</div>
-      <div style={{marginTop: 56}}>{tx.gives.map((g: string, i: number) => <div key={g} style={{display: 'flex', gap: 24, alignItems: 'center', fontFamily: 'Onest', fontWeight: 500, fontSize: 45, lineHeight: 1.3, color: CREAM, marginBottom: 24, ...q(1.3 + i * 0.45)}}><svg width={44} height={44} viewBox="0 0 24 24" fill="none" stroke={GOLD} strokeWidth={3.200} strokeLinecap="round" strokeLinejoin="round" style={{flex: 'none'}}><path d="M4 12.500l5.500 5.500L20 6.500" strokeDasharray={26} strokeDashoffset={26 * (1 - e(T, 1.5 + i * 0.45, 0.5))} /></svg>{g}</div>)}</div>
+      <div style={{fontFamily: tx.disp, fontWeight: tx.dw, fontSize: 102 * tx.ds, lineHeight: 1.15, letterSpacing: -4, whiteSpace: 'nowrap', color: CREAM, marginTop: 14, ...q(0.5)}}>{tx.full}</div>
+      <div style={{fontFamily: 'Onest', fontWeight: 500, fontSize: 44, lineHeight: 1.25, color: CREAM, marginTop: 16, ...q(0.9)}}>{tx.sub}</div>
+      <div style={{display: 'inline-block', marginTop: 28, background: RED, borderRadius: 14, padding: '10px 26px 13px', fontFamily: 'Onest', fontWeight: 700, fontSize: 44, color: CREAM, ...q(1.3)}}>{tx.date}</div>
+      <div style={{marginTop: 48}}>{tx.gives.map((g: string, i: number) => <div key={g} style={{display: 'flex', gap: 24, alignItems: 'center', fontFamily: 'Onest', fontWeight: 500, fontSize: 43, lineHeight: 1.3, color: CREAM, marginBottom: 20, ...q(1.9 + i * 0.6)}}><svg width={42} height={42} viewBox="0 0 24 24" fill="none" stroke={RED} strokeWidth={3.200} strokeLinecap="round" strokeLinejoin="round" style={{flex: 'none'}}><path d="M4 12.500l5.500 5.500L20 6.500" strokeDasharray={26} strokeDashoffset={26 * (1 - e(T, 2.1 + i * 0.6, 0.5))} /></svg>{g}</div>)}</div>
     </div>
-    <div style={{position: 'absolute', right: 110, top: 270, width: 640, boxSizing: 'border-box', background: CREAM, borderRadius: 28, padding: '44px 44px 46px', transform: `scale(${(0.94 + 0.06 * e(T, 2.8, 0.7)) * pulse})`, opacity: e(T, 2.8, 0.5)}}>
-      <div style={{fontFamily: 'Onest', fontWeight: 700, fontSize: 45, color: NIGHT, lineHeight: 1.25}}>{tx.ask}<br /><span style={{color: RED}}>{tx.word}</span></div>
-      <div style={{display: 'flex', alignItems: 'center', gap: 16, marginTop: 30}}><Wa s={70} /><span style={{fontFamily: 'Onest', fontWeight: 800, fontSize: 56, letterSpacing: -1.2, color: NIGHT, whiteSpace: 'nowrap'}}>{TEL}</span></div>
-      <div style={{fontFamily: 'Onest', fontWeight: 500, fontSize: 36, color: '#4E4163', marginTop: 24}}>{tx.tail}</div>
+    <div style={{position: 'absolute', right: 125, top: 120, opacity: e(T, 0.9, 0.3)}}><Logo s={0.88} T={T - 0.9} tx={tx} /></div>
+    <div style={{position: 'absolute', right: 110, top: 474, width: 620, boxSizing: 'border-box', background: CREAM, borderRadius: 26, padding: '34px 38px 38px', transform: `scale(${(0.94 + 0.06 * e(T, 3.8, 0.7)) * pulse})`, opacity: e(T, 3.8, 0.5)}}>
+      <div style={{fontFamily: 'Onest', fontWeight: 700, fontSize: 40, color: NIGHT, lineHeight: 1.25}}>{tx.ask[0]}<br />{tx.ask[1]}</div>
+      <div style={{display: 'flex', alignItems: 'center', gap: 16, marginTop: 22}}><Wa s={68} /><span style={{fontFamily: 'Onest', fontWeight: 800, fontSize: 55, letterSpacing: -1.2, color: NIGHT, whiteSpace: 'nowrap'}}>{TEL}</span></div>
+      <div style={{fontFamily: 'Onest', fontWeight: 500, fontSize: 32, color: '#4E4163', marginTop: 18}}>{tx.tail}</div>
     </div>
-    <div style={{position: 'absolute', right: 110, top: 760, width: 640, textAlign: 'center', color: CREAM, fontFamily: 'Onest', fontWeight: 600, fontSize: 36, lineHeight: 1.3, ...q(3.4)}}>{tx.who}</div>
+    <div style={{position: 'absolute', right: 110, top: 846, width: 620, display: 'flex', justifyContent: 'center', gap: 12, alignItems: 'center', color: CREAM, fontFamily: 'Onest', fontWeight: 600, fontSize: 35, ...q(4.8)}}><Insta s={36} />@dr.aisha_ayatkhakyzy</div>
     <AbsoluteFill style={{background: NIGHT, opacity: Math.max(1 - e(T, 0, 0.4), e(T, D - 0.9, 0.86, IO))}} />
   </AbsoluteFill>;
 };
 
-// ---------- pictures on the right ----------
-const Panel: React.FC<{T: number; title: string; tx: X; children: React.ReactNode}> = ({T, title, tx, children}) => { const k = e(T, 0, 0.6); return <AbsoluteFill>
-  <div style={{position: 'absolute', left: 740, top: 0, width: 1180, height: 1080, overflow: 'hidden', WebkitMaskImage: 'linear-gradient(90deg, transparent 0%, #000 22%)', transform: `translateX(${(1 - k) * 220}px)`, opacity: mix(0.6, 1, k)}}><div style={{position: 'absolute', left: -740, width: 1920, height: 1080}}><Night T={T + 9} /></div></div>
-  <div style={{position: 'absolute', left: 1010, width: 850, top: 96, fontFamily: tx.hand, fontWeight: tx.hw, fontSize: 70 * tx.hs, lineHeight: 1.12, color: GOLD, clipPath: `inset(-20% ${(1 - e(T, 0.15, 0.7, IO)) * 104 - 4}% -20% -4%)`}}>{title}</div>{children}</AbsoluteFill>; };
-const List: React.FC<X> = ({T, ev, tx}) => { const it = tx.list[1], h = it.length > 3 ? 158 : 200; return <Panel T={T} title={tx.list[0]} tx={tx}>
-  {it.map((s: string, i: number) => { const q = e(T, ev[i] - 0.15, 0.6), next = ev[i + 1] ?? 1e9, on = q * (1 - 0.35 * e(T, next, 0.5)); return <div key={s} style={{position: 'absolute', left: 1010, top: 226 + i * h, width: 800, height: h, display: 'flex', alignItems: 'center', gap: 32}}>
-    <div style={{position: 'absolute', left: 0, top: 0, width: 800 * q, height: 3, background: 'rgba(255,244,228,.28)'}} />
-    <div style={{flex: 'none', width: 22, height: 22, borderRadius: 11, background: RED, transform: `scale(${q})`}} />
-    <div style={{fontFamily: 'Onest', fontWeight: 700, fontSize: h > 180 ? 50 : 45, lineHeight: 1.18, color: CREAM, opacity: on, transform: `translateX(${(1 - q) * 46}px)`}}>{s}</div></div>; })}</Panel>; };
-const Nums: React.FC<X> = ({T, ev, tx}) => <Panel T={T} title={tx.who} tx={tx}>
-  {tx.nums.map(([n, s]: [string, string], i: number) => { const q = e(T, ev[i] - 0.1, 0.5), v = Math.round(+n * e(T, ev[i] - 0.1, 1.1)); return <div key={s} style={{position: 'absolute', left: 1004, top: 216 + i * 330, opacity: q}}>
-    <div style={{fontFamily: tx.disp, fontWeight: 900, fontSize: 208, lineHeight: 1.08, letterSpacing: -10, color: i ? GOLD : CREAM}}>{i ? '>' : ''}{v}</div>
-    <div style={{fontFamily: 'Onest', fontWeight: 600, fontSize: 46, color: CREAM, marginTop: 2, marginLeft: 8}}>{s}</div></div>; })}</Panel>;
-const Cage: React.FC<X> = ({T, D, ev, tx}) => { const n = tx.cage[1].length, open = (i: number) => e(T, mix(ev[2], ev[4], i / (n - 1)) + (tx === TX.kk ? 0.6 : 0), 0.9, IO), all = open(n - 1); void D; return <Panel T={T} title={tx.cage[0]} tx={tx}>
-  <Core x={CX} y={516} r={mix(70, 132, all)} T={T} o={e(T, 0.2, 0.7) * mix(0.62, 1, all)} />
-  {tx.cage[1].map((w: string, i: number) => { const q = e(T, 0.15 + i * 0.09, 0.5), u = open(i), x = CX + (i - 2) * 168; return <React.Fragment key={w}>
-    <div style={{position: 'absolute', left: x - 9, top: 246 - u * 760, width: 18, height: 540 * q, borderRadius: 9, background: 'linear-gradient(90deg,#6E5CB4,#C8B9F7 45%,#5B4A9C)', opacity: 1 - u}} />
-    <div style={{position: 'absolute', left: x - 150, width: 300, top: (i % 2 ? 200 : 796) - u * 60, textAlign: 'center', fontFamily: 'Onest', fontWeight: 700, fontSize: 36, color: CREAM, opacity: q * (1 - u)}}>{w}</div></React.Fragment>; })}
-  <div style={{position: 'absolute', left: CX - 460, width: 920, top: 782, textAlign: 'center', fontFamily: tx.disp, fontWeight: 700, fontSize: 44 * tx.ds, letterSpacing: -1, color: CREAM, opacity: e(T, ev[4] + (tx === TX.kk ? 1.1 : 0.7), 0.6)}}>{tx.cage[2]}</div></Panel>; };
-const Triad: React.FC<X> = ({T, ev, tx}) => { const C = [GOLD, LILAC, RED]; return <Panel T={T} title={tx.triad[0]} tx={tx}>{tx.triad[1].map(([n, v]: [string, string], i: number) => { const y = 236 + i * 212, q = e(T, ev[i] - 0.15, 0.6); return <React.Fragment key={n}>
-  {i > 0 && <div style={{position: 'absolute', left: 1072, top: y - 84, width: 6, height: 78 * q, background: `linear-gradient(${C[i - 1]}, ${C[i]})`, borderRadius: 3}} />}
-  <div style={{position: 'absolute', left: 1013, top: y + 2, width: 124, height: 124, borderRadius: '50%', background: C[i], opacity: q, transform: `scale(${0.5 + 0.5 * q})`, boxShadow: `0 0 ${60 + 14 * Math.sin(T * 2 + i)}px ${C[i]}88`}} />
-  <div style={{position: 'absolute', left: 1186, top: y + 22, whiteSpace: 'nowrap', fontFamily: tx.disp, fontWeight: 700, fontSize: 58 * tx.ds, lineHeight: 1.35, letterSpacing: -2, color: CREAM, opacity: q, transform: `translateX(${(1 - q) * 40}px)`}}>{n} <span style={{color: C[i] === RED ? '#FF7F7A' : C[i]}}>{v}</span></div></React.Fragment>; })}</Panel>; };
-const DateP: React.FC<X> = ({T, ev, tx}) => { const q = e(T, ev[0] - 0.05, 0.7); return <Panel T={T} title={tx.over} tx={tx}>
-  <div style={{position: 'absolute', left: 990, top: 170, fontFamily: tx.disp, fontWeight: 900, fontSize: 470, lineHeight: 1.1, letterSpacing: -20, color: GOLD, opacity: q, transform: `scale(${mix(0.8, 1, q)})`, transformOrigin: '20% 60%'}}>3</div>
-  <div style={{position: 'absolute', left: 1330, top: 384, fontFamily: tx.disp, fontWeight: 900, fontSize: 112, letterSpacing: -4, color: CREAM, opacity: e(T, ev[0] + 0.3, 0.6), transform: `translateX(${(1 - e(T, ev[0] + 0.3, 0.7)) * 50}px)`}}>қаңтар</div>
-  <div style={{position: 'absolute', left: 1010, top: 716, fontFamily: tx.disp, fontWeight: 800, fontSize: 84, letterSpacing: -3, color: CREAM, whiteSpace: 'nowrap', opacity: e(T, ev[0] + 1.2, 0.6)}}>{tx.full}</div></Panel>; };
-const Name: React.FC<X> = ({T, D, tx}) => { const out = e(T, D - 0.45, 0.42, IO), a = e(T, 0, 0.7, IO); return <div style={{position: 'absolute', left: 96, top: 84, clipPath: `inset(-10% ${out * 104}% -10% 0)`, filter: 'drop-shadow(0 2px 14px rgba(10,4,30,.7))'}}>
-  <div style={{fontFamily: tx.disp, fontWeight: 700, fontSize: 56 * tx.ds, letterSpacing: -1.5, color: CREAM, clipPath: `inset(-10% ${(1 - a) * 100}% -10% 0)`}}>{tx.who}</div>
-  <div style={{fontFamily: 'Onest', fontWeight: 600, fontSize: 33, color: CREAM, opacity: e(T, 0.3, 0.6), marginTop: 8}}>{tx.role}</div></div>; };
-const PIC: Record<string, React.FC<X>> = {list: List, nums: Nums, cage: Cage, triad: Triad, date: DateP, name: Name, title: Title, end: End};
+// ---------- pictures on the right, drawn as she speaks ----------
+const Txt: React.FC<{x: number; y: number; s?: number; c?: string; o?: number; f?: string; w?: number; children: React.ReactNode}> = ({x, y, s = 38, c = CREAM, o = 1, f = 'Onest', w = 600, children}) =>
+  <div style={{position: 'absolute', left: x - 500, width: 1000, top: y, textAlign: 'center', fontFamily: f, fontWeight: w, fontSize: s, lineHeight: 1.18, color: c, opacity: o}}>{children}</div>;
+const Panel: React.FC<{T: number; title: string; tx: X; children: React.ReactNode}> = ({T, title, tx, children}) => <AbsoluteFill>
+  <div style={{position: 'absolute', left: 760, top: 0, width: 1160, height: 1080, overflow: 'hidden', WebkitMaskImage: 'linear-gradient(90deg, transparent 0%, #000 24%)'}}><div style={{position: 'absolute', left: -760, width: 1920, height: 1080}}><Night T={T + 9} /></div></div>
+  <Txt x={CX} y={72} f={tx.disp} w={tx.dw} s={48 * tx.ds} o={e(T, 0.1, 0.6)}>{title}</Txt>{children}</AbsoluteFill>;
+const Svg: React.FC<{children: React.ReactNode}> = ({children}) => <svg width={1920} height={1080} style={{position: 'absolute'}}>{children}</svg>;
+const S = {fill: 'none', strokeLinecap: 'round', strokeLinejoin: 'round'} as const;
+const IC: Record<string, React.ReactNode> = {
+  work: <><rect x={3} y={8} width={18} height={12} rx={2.5} /><path d="M9 8V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13.500h18M12 12.500v2.500" /></>,
+  heart: <><path d="M12 20s-8-4.800-8-10.600A4.400 4.400 0 0 1 12 7a4.400 4.400 0 0 1 8 2.400C20 15.200 12 20 12 20z" /><path d="M6.500 12.500h3l1.500-3 2 5 1.300-2h3.200" /></>,
+  maze: <><path d="M4 4h16v16H4V8h12v8H8v-4h4" /></>,
+  battery: <><rect x={3} y={8} width={16} height={9} rx={2.200} /><path d="M21.500 11v3M6 11v3" /></>,
+  eye: <><path d="M2 12s3.600-6.500 10-6.500S22 12 22 12s-3.600 6.500-10 6.500S2 12 2 12z" /><circle cx={12} cy={12} r={3} /></>,
+  pair: <><circle cx={8} cy={8} r={3.200} /><circle cx={16.500} cy={9} r={2.700} /><path d="M2 20c0-4 2.500-6.500 6-6.500s6 2.500 6 6.500M15.500 14.500c3.500-.5 6.500 1.500 6.500 5.500" /></>,
+  coin: <><circle cx={12} cy={12} r={8.500} /><path d="M8.500 8.500h7M8.500 11.500h7M12 11.500V17" /></>,
+  mirror: <><ellipse cx={12} cy={9.500} rx={6} ry={7} strokeDasharray="2.600 2.200" /><path d="M12 16.500V21M8.500 21h7" /></>,
+};
+const List: React.FC<X> = ({T, ev, tx, src = 'list'}) => { const it = tx[src][1], h = it.length > 3 ? 206 : 262, r = it.length > 3 ? 70 : 84; return <Panel T={T} title={tx[src][0]} tx={tx}>
+  {it.map(([ic, a, b]: string[], i: number) => { const p = e(T, 0.25 + i * 0.1, 0.6), q = e(T, ev[i] - 0.1, 0.7), y = 200 + i * h; return <React.Fragment key={a}>
+    <div style={{position: 'absolute', left: 1020, top: y, width: r * 2, height: r * 2, boxSizing: 'border-box', borderRadius: r * 0.52, border: `3px solid ${q > 0.4 ? GOLD : 'rgba(255,244,228,.6)'}`, background: `rgba(246,184,96,${0.2 * q})`, boxShadow: `0 0 ${60 * q}px rgba(246,184,96,.35)`, opacity: p * mix(0.35, 1, q), transform: `scale(${mix(0.88, 1, q)})`, display: 'flex', alignItems: 'center', justifyContent: 'center'}}><svg width={r * 1.18} height={r * 1.18} viewBox="0 0 24 24" {...S} strokeWidth={1.700} stroke={q > 0.4 ? GOLD : CREAM} strokeDasharray={undefined}>{IC[ic]}</svg></div>
+    <div style={{position: 'absolute', left: 1020 + r * 2 + 40, top: y, height: r * 2, display: 'flex', flexDirection: 'column', justifyContent: 'center', opacity: q, transform: `translateX(${(1 - q) * 40}px)`, whiteSpace: 'nowrap'}}><div style={{fontFamily: 'Onest', fontWeight: 700, fontSize: 45, lineHeight: 1.2, color: CREAM}}>{a}</div>{b && <div style={{fontFamily: 'Onest', fontWeight: 500, fontSize: 38, lineHeight: 1.25, color: CREAM}}>{b}</div>}</div></React.Fragment>; })}</Panel>; };
+const Areas: React.FC<X> = (p) => <List {...p} src="areas" />;
+// the crown goes from the mind to the soul, the two change places
+const Mind: React.FC<X> = ({T, ev, tx}) => { const k = e(T, ev[2] - 0.1, 1.3, IO), a = -Math.PI / 2 + k * Math.PI, R = 196, cy = 560, mx = CX + Math.cos(a) * R, my = cy + Math.sin(a) * R, sx = CX - Math.cos(a) * R, sy = cy - Math.sin(a) * R, cr = e(T, ev[2] - 0.1, 1.0, IO), rm = mix(118, 92, k), rs = mix(82, 122, k);
+  const kx = mix(mx, sx, cr), ky = mix(my - rm, sy - rs, cr) - 62 - Math.sin(cr * Math.PI) * 40, no = e(T, ev[1], 0.5) * (1 - k);
+  return <Panel T={T} title={tx.mind[0]} tx={tx}>
+    <Svg><path d={`M${CX} ${cy - R} A ${R} ${R} 0 0 1 ${CX} ${cy + R} A ${R} ${R} 0 0 1 ${CX} ${cy - R}`} {...S} stroke={CREAM} strokeWidth={2.500} strokeDasharray="3 15" opacity={0.45 * e(T, 0.2, 0.7)} /></Svg>
+    <div style={{position: 'absolute', left: mx - rm, top: my - rm, width: rm * 2, height: rm * 2, borderRadius: '50%', background: 'radial-gradient(circle at 40% 35%, #D8CCFF, #A993F0 55%, #6E5CB4)', transform: `translateX(${Math.sin(T * 30) * 5 * no}px)`}} />
+    <Core x={sx} y={sy} r={rs} T={T} o={mix(0.55, 1, k)} />
+    <Txt x={mx} y={my - 30} s={46} w={800} c={NIGHT}>{tx.mind[1]}</Txt><Txt x={sx} y={sy - 30} s={mix(38, 50, k)} w={800} c={NIGHT}>{tx.mind[2]}</Txt>
+    <svg width={150} height={104} viewBox="0 0 150 104" style={{position: 'absolute', left: kx - 75, top: ky - 40, transform: `rotate(${Math.sin(cr * Math.PI) * 14 + no * Math.sin(T * 9) * 6}deg)`}}><path d="M12 92L4 24l36 28L75 6l35 46 36-28-8 68z" fill={GOLD} stroke={NIGHT} strokeWidth={5} strokeLinejoin="round" /></svg>
+    <Txt x={CX} y={900} s={44} w={700} c={GOLD} o={e(T, ev[3] - 0.1, 0.6)}>{tx.mind[2]} — {tx.mind[4]}</Txt><Txt x={CX} y={962} s={38} o={e(T, ev[3] + 0.25, 0.6)}>{tx.mind[1]} — {tx.mind[3]}</Txt></Panel>; };
+// fifteen years of a winding road that ends in light
+const Nums: React.FC<X> = ({T, ev, tx}) => { const k = e(T, ev[0] - 0.2, 5.4, IO), N = 150, pt = (u: number) => [1010 + u * 800, 900 - u * 250 + Math.sin(u * 15) * 74 * (1 - u * 0.75)]; let d = ''; for (let i = 0; i <= N * k; i++) { const [x, y] = pt(i / N); d += `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`; } const [hx, hy] = pt(k), done = e(T, ev[2] - 0.1, 0.9);
+  const a = e(T, ev[0] - 0.1, 0.5), b = e(T, ev[1] - 0.1, 0.5);
+  return <Panel T={T} title="Мой путь к этому состоянию" tx={tx}>
+    <div style={{position: 'absolute', left: 1010, top: 190, opacity: a}}><span style={{fontFamily: tx.disp, fontWeight: 900, fontSize: 176, letterSpacing: -8, lineHeight: 1, color: CREAM}}>{Math.round(15 * e(T, ev[0] - 0.1, 1.2))}</span><span style={{fontFamily: 'Onest', fontWeight: 700, fontSize: 56, color: CREAM, marginLeft: 26}}>лет поиска</span></div>
+    <div style={{position: 'absolute', left: 1010, top: 396, opacity: b, whiteSpace: 'nowrap'}}><div style={{fontFamily: tx.disp, fontWeight: 900, fontSize: 104, letterSpacing: -5, lineHeight: 1.1, color: GOLD}}>&gt; {Math.round(150 * e(T, ev[1] - 0.1, 1.3))} млн</div><div style={{fontFamily: 'Onest', fontWeight: 600, fontSize: 42, color: CREAM}}>вложено в этот путь</div></div>
+    <Svg><path d={d} {...S} stroke={LILAC} strokeWidth={9} opacity={0.9} />{Array.from({length: 15}, (_, i) => { const u = (i + 0.5) / 15.500, [x, y] = pt(u); return <circle key={i} cx={x} cy={y} r={10 * e(k, u, 0.03, Easing.linear)} fill={CREAM} />; })}</Svg>
+    <Core x={mix(hx, 1810, done)} y={mix(hy, 650, done)} r={mix(20, 58, done)} T={T} o={a} /></Panel>; };
+const Bars: React.FC<X> = ({T, tx, inn, open}) => <>{tx.cage[1].map((w: string, i: number) => { const q = inn(i), u = open(i), x = CX + (i - 2) * 164; return <React.Fragment key={w}>
+    <div style={{position: 'absolute', left: x - 9, top: 256 - u * 800, width: 18, height: 560 * q, borderRadius: 9, background: 'linear-gradient(90deg,#6E5CB4,#C8B9F7 45%,#5B4A9C)', opacity: 1 - u * 0.8}} />
+    <Txt x={x} y={(i % 2 ? 198 : 836) - u * 60} s={36} w={700} o={q * (1 - u)}>{w}</Txt></React.Fragment>; })}</>;
+const Cage: React.FC<X> = ({T, ev, tx}) => { const d = tx.disp === 'Mont' ? 0.7 : 0.1, open = (i: number) => e(T, ev[3] + d + i * 0.32, 0.9, IO), all = open(4);
+  return <Panel T={T} title={tx.cage[0]} tx={tx}>{all > 0 && <Svg>{Array.from({length: 14}, (_, i) => { const a = (i * Math.PI) / 7 + T * 0.12, r1 = 176, r2 = 176 + 120 * all * (0.7 + 0.3 * Math.sin(T * 2 + i)); return <line key={i} x1={CX + Math.cos(a) * r1} y1={536 + Math.sin(a) * r1} x2={CX + Math.cos(a) * r2} y2={536 + Math.sin(a) * r2} stroke={GOLD} strokeWidth={6} strokeLinecap="round" opacity={0.75 * all} />; })}</Svg>}
+    <Core x={CX} y={536} r={mix(74, 142, all)} T={T} o={e(T, 0.1, 0.6) * mix(0.62, 1, all)} /><Bars T={T} tx={tx} inn={(i: number) => e(T, 0.1 + i * 0.09, 0.5)} open={open} />
+    <Txt x={CX} y={900} s={48 * tx.ds} f={tx.disp} w={tx.dw} c={GOLD} o={e(T, ev[3] + d + 1.5, 0.6)}>{tx.cage[2]}</Txt></Panel>; };
+const Trap: React.FC<X> = ({T, ev, tx}) => <Panel T={T} title="Ақылдың түрмесі" tx={tx}><Core x={CX} y={536} r={mix(120, 74, e(T, ev[1], 1.2, IO))} T={T} o={mix(1, 0.6, e(T, ev[1], 1.2, IO))} /><Bars T={T} tx={tx} inn={(i: number) => e(T, ev[0] - 0.1 + i * 0.2, 0.4, Easing.bezier(0.5, 0, 0.2, 1))} open={() => 0} /><Txt x={CX} y={918} s={46} f="Mont" w={800} c={GOLD} o={e(T, ev[2], 0.6)}>Қалай шығуға болады?</Txt></Panel>;
+// a flat line of days with two bright moments
+const Wave: React.FC<X> = ({T, ev, tx}) => { const k = e(T, 0.2, 4.6, Easing.linear), A = e(T, ev[1] - 0.2, 0.9), B = e(T, ev[2] - 0.2, 0.9), g = (x: number, c: number) => Math.exp(-(((x - c) / 74) ** 2)); let d = ''; for (let i = 0; i <= 200 * k; i++) { const x = 1000 + i * 4.100; d += `${i ? 'L' : 'M'}${x.toFixed(1)} ${(700 - 270 * A * g(x, 1230) - 330 * B * g(x, 1590) + Math.sin(i * 0.5 + T * 2) * 3).toFixed(1)}`; }
+  return <Panel T={T} title="Когда мы живём душой" tx={tx}><Svg><defs><linearGradient id="wv" x1="0" y1="350" x2="0" y2="700" gradientUnits="userSpaceOnUse"><stop offset="0" stopColor={GOLD} /><stop offset="0.75" stopColor={GOLD} /><stop offset="1" stopColor={LILAC} /></linearGradient></defs><path d={d} {...S} stroke="url(#wv)" strokeWidth={10} /></Svg>
+    <Core x={1230} y={mix(690, 376, A)} r={34} T={T} o={A} /><Core x={1590} y={mix(690, 312, B)} r={42} T={T} o={B} /><Txt x={1230} y={258} s={42} w={700} o={A}>отдых</Txt><Txt x={1590} y={186} s={42} w={700} o={B}>праздник</Txt>
+    <Txt x={CX} y={760} s={40} o={e(T, 0.6, 0.6)}>обычные дни в уме</Txt><Txt x={CX} y={900} s={48} f={tx.disp} w={800} c={GOLD} o={e(T, ev[2] + 1.1, 0.6)}>Так редко?</Txt></Panel>; };
+const Triad: React.FC<X> = ({T, ev, tx}) => { const C = [GOLD, LILAC, RED]; return <Panel T={T} title={tx.triad[0]} tx={tx}>{tx.triad[1].map(([n, v]: [string, string], i: number) => { const y = 250 + i * 246, q = e(T, ev[i] - 0.15, 0.6), next = i < 2 ? e(T, ev[i + 1] - 0.4, 0.6) : 0, run = i < 2 && next === 1 ? (T * 0.7 + i * 0.3) % 1 : -1; return <React.Fragment key={n}>
+  {i < 2 && <div style={{position: 'absolute', left: 1092, top: y + 148, width: 8, height: 90 * next, background: `linear-gradient(${C[i]}, ${C[i + 1]})`, borderRadius: 4}} />}{run >= 0 && <div style={{position: 'absolute', left: 1084, top: y + 140 + run * 90, width: 24, height: 24, borderRadius: 12, background: CREAM, opacity: Math.sin(run * Math.PI)}} />}
+  <div style={{position: 'absolute', left: 1024, top: y, width: 144, height: 144, borderRadius: '50%', background: C[i], opacity: q, transform: `scale(${0.5 + 0.5 * q})`, boxShadow: `0 0 ${64 + 16 * Math.sin(T * 2 + i)}px ${C[i]}88`}} />
+  <div style={{position: 'absolute', left: 1220, top: y + 34, whiteSpace: 'nowrap', fontFamily: tx.disp, fontWeight: 700, fontSize: 56 * tx.ds, lineHeight: 1.35, letterSpacing: -2, color: CREAM, opacity: q, transform: `translateX(${(1 - q) * 40}px)`}}>{n} {v}</div></React.Fragment>; })}</Panel>; };
+// the road in perspective: she shows it, you hold the wheel
+const Road: React.FC<X> = ({T, ev, tx}) => { const k = e(T, ev[1] - 0.2, 1.3, IO), sun = e(T, ev[3] - 0.3, 1.0), hy = 430; const L = Array.from({length: 7}, (_, i) => ((i / 7 + T * 0.16) % 1) ** 2.200);
+  return <Panel T={T} title="Дорогу вам покажут" tx={tx}><Core x={CX} y={mix(hy + 90, hy - 40, sun)} r={mix(46, 104, sun)} T={T} o={mix(0.35, 1, sun) * e(T, 0.2, 0.6)} />
+    <Svg><path d={`M${CX - 26} ${hy} L${CX + 26} ${hy} L${mix(CX + 26, CX + 330, k)} ${mix(hy, 800, k)} L${mix(CX - 26, CX - 330, k)} ${mix(hy, 800, k)}Z`} fill="#3A2468" stroke={LILAC} strokeWidth={5} strokeLinejoin="round" />{k === 1 && L.map((u, i) => { const y = hy + u * 370, w = 3 + u * 15, h = 6 + u * 50; return y + h < 800 ? <rect key={i} x={CX - w / 2} y={y} width={w} height={h} rx={w / 3} fill={CREAM} opacity={0.9} /> : null; })}
+      <line x1={1010} y1={hy} x2={1810} y2={hy} stroke={LILAC} strokeWidth={4} strokeLinecap="round" opacity={0.6 * e(T, 0.2, 0.7)} /></Svg>
+    <svg width={270} height={270} viewBox="0 0 100 100" style={{position: 'absolute', left: CX - 135, top: 690, opacity: e(T, 0.1, 0.5), transform: `rotate(${Math.sin(T * 1.300) * 16}deg)`}}><circle cx={50} cy={50} r={42} fill="none" stroke={CREAM} strokeWidth={8} /><circle cx={50} cy={50} r={11} fill={CREAM} /><path d="M12 46Q32 40 50 50Q68 40 88 46M50 58V88" fill="none" stroke={CREAM} strokeWidth={7} /></svg>
+    <Txt x={CX} y={980} s={42} w={700} c={GOLD} o={e(T, ev[2] - 0.1, 0.6)}>а рулите жизнью вы сами</Txt></Panel>; };
+// back to the first spark
+const Start: React.FC<X> = ({T, ev, tx}) => { const g = e(T, 0.2, 2.2, IO), r = e(T, ev[2] - 0.1, 1.4, IO), X0 = 1070, X1 = 1760, y = 600, pos = mix(X1, X0, r), sp = e(T, ev[1] - 0.1, 0.7), P5 = [0, 1, 2, 3, 4];
+  return <Panel T={T} title="Бәрі неден басталды?" tx={tx}><Svg><line x1={X0} y1={y} x2={mix(X0, X1, g)} y2={y} stroke={LILAC} strokeWidth={8} strokeLinecap="round" opacity={0.7} />{P5.map((i) => { const x = mix(X0 + 130, X1, i / 4), h = 60 + i * 44, q = e(g, 0.16 + i * 0.2, 0.18, Easing.linear); return <rect key={i} x={x - 34} y={y - 24 - h * q} width={68} height={h * q} rx={10} fill={LILAC} opacity={mix(0.9, 0.35, r)} />; })}
+      <path d={`M${X1} ${y + 60} Q ${(X0 + X1) / 2} ${y + 260} ${mix(X1, X0 + 20, r)} ${mix(y + 60, y + 74, r) + Math.sin(r * Math.PI) * 100}`} {...S} stroke={GOLD} strokeWidth={8} strokeDasharray="4 20" opacity={r > 0 ? 1 : 0} />
+      {sp > 0 && P5.concat([5, 6, 7]).map((i) => { const a = (i * Math.PI) / 4 + T * 0.3; return <line key={'s' + i} x1={X0 + Math.cos(a) * 74} y1={y + Math.sin(a) * 74} x2={X0 + Math.cos(a) * (74 + 40 * sp)} y2={y + Math.sin(a) * (74 + 40 * sp)} stroke={GOLD} strokeWidth={6} strokeLinecap="round" />; })}
+      <circle cx={pos} cy={y} r={20} fill={RED} stroke={CREAM} strokeWidth={5} opacity={g * (1 - e(T, ev[2] + 1.1, 0.3))} /></Svg>
+    <Core x={X0} y={y} r={mix(34, 56, sp)} T={T} o={mix(0.5, 1, sp)} /><Txt x={X0 + 30} y={y - 210} s={42} w={700} c={GOLD} o={sp}>импульс</Txt><Txt x={X1 - 70} y={y + 50} s={36} o={g * (1 - r)}>бүгін</Txt>
+    <Txt x={CX} y={900} s={48} f="Mont" w={800} c={GOLD} o={e(T, ev[2] + 0.5, 0.6)}>Сол сезімге қайта ораламыз</Txt></Panel>; };
+// a mind that swings between past and future loses energy; then it stops
+const Swing: React.FC<X> = ({T, ev, tx}) => { const stop = e(T, ev[2], 1.3), on = e(T, 0, 0.6, IO), A = 42 * on * (1 - stop), ang = A * Math.cos((T * Math.PI) / 0.95), px = CX, py = 186, L = 400, a = (ang * Math.PI) / 180, x = px - Math.sin(a) * L, y = py + Math.cos(a) * L, en = mix(1, 0.14, e(T, ev[1] - 0.3, 1.6, IO)) + 0.86 * e(T, ev[2] + 0.4, 1.6, IO);
+  return <Panel T={T} title="Ақыл шайқалғанда" tx={tx}><Svg><path d={`M${px - Math.sin(0.8) * L} ${py + Math.cos(0.8) * L} A ${L} ${L} 0 0 0 ${px + Math.sin(0.8) * L} ${py + Math.cos(0.8) * L}`} fill="none" stroke={CREAM} strokeWidth={3} strokeDasharray="3 16" strokeLinecap="round" opacity={0.5} /><line x1={px} y1={py} x2={x} y2={y} stroke={CREAM} strokeWidth={5} strokeLinecap="round" /><circle cx={px} cy={py} r={10} fill={CREAM} /></Svg>
+    <Core x={x} y={y} r={50} T={T} /><Txt x={1112} y={534} s={38} w={700} o={on * (1 - 0.6 * stop)}>өткен шақ</Txt><Txt x={1728} y={534} s={38} w={700} o={on * (1 - 0.6 * stop)}>болашақ</Txt><Txt x={CX} y={668} s={44} f="Mont" w={800} c={GOLD} o={stop}>қазіргі сәт</Txt>
+    <Txt x={CX} y={764} s={36} o={on}>энергия</Txt><div style={{position: 'absolute', left: CX - 280, top: 820, width: 560, height: 34, borderRadius: 17, background: 'rgba(255,244,228,.16)', opacity: on}}><div style={{width: `${en * 100}%`, height: 34, borderRadius: 17, background: en < 0.45 ? RED : GOLD}} /></div>
+    <Txt x={CX} y={910} s={44} f="Mont" w={800} o={e(T, ev[3] - 0.1, 0.5)}>ақыл тоқтайды, жан басқарады</Txt></Panel>; };
+// a knot of fears that turns into one straight way
+const Knot: React.FC<X> = ({T, ev, tx}) => { const k = e(T, ev[4] - 0.1, 2.2, IO), dr = e(T, 0.1, 1.8, IO), way = e(T, ev[5], 0.9), N = 420; let d = ''; for (let i = 0; i <= N * dr; i++) { const u = i / N, w = Math.sin(Math.PI * u) ** 0.35, tx0 = CX + 250 * w * Math.sin(u * 23 + 0.6) * Math.cos(u * 9.300), ty0 = 500 + 205 * w * Math.sin(u * 31) * Math.cos(u * 5.100 + 1) + Math.sin(T * 1.400 + u * 20) * 5, lx = 1010 + u * 800, ly = 500; d += `${i ? 'L' : 'M'}${mix(tx0, lx, k).toFixed(1)} ${mix(ty0, ly, k).toFixed(1)}`; }
+  return <Panel T={T} title={T < ev[4] ? 'Ақылда не жиналған?' : 'Жанға жол'} tx={tx}><Svg><path d={d} {...S} stroke={k > 0.6 ? GOLD : LILAC} strokeWidth={mix(6, 12, k)} /></Svg>
+    {([['қорқыныш', 1, 1110, 236], ['үрей', 2, 1722, 330], ['өкпе-реніш', 3, 1400, 752]] as [string, number, number, number][]).map(([n, i, x, y]) => { const q = e(T, ev[i] - 0.1, 0.5); return <div key={n} style={{position: 'absolute', left: x - 300, width: 600, top: y - k * 90, textAlign: 'center', opacity: q * (1 - k)}}><span style={{display: 'inline-block', background: RED, borderRadius: 16, padding: '8px 28px 13px', fontFamily: 'Onest', fontWeight: 700, fontSize: 44, color: CREAM, transform: `scale(${0.8 + 0.2 * q}) rotate(${(i - 2) * 3}deg)`}}>{n}</span></div>; })}
+    <Core x={mix(1010, 1800, way)} y={500} r={64} T={T} o={e(T, ev[4] + 1.6, 0.6)} /><Txt x={CX} y={900} s={48} f="Mont" w={800} c={GOLD} o={way}>Содан шығып, жанға жол береміз</Txt></Panel>; };
+const DateP: React.FC<X> = ({T, ev, tx}) => { const q = e(T, ev[0] - 0.1, 0.7), dn = e(T, ev[2] - 0.1, 0.6); return <Panel T={T} title={tx.over} tx={tx}>
+  <div style={{position: 'absolute', left: CX - 230, top: 206, width: 460, height: 470, borderRadius: 44, background: CREAM, overflow: 'hidden', opacity: e(T, 0, 0.5), transform: `translateY(${(1 - e(T, 0, 0.7)) * 60}px) rotate(${-3 * (1 - q)}deg)`, boxShadow: '0 30px 80px rgba(0,0,0,.45)'}}><div style={{height: 120, background: RED, textAlign: 'center', fontFamily: 'Mont', fontWeight: 800, fontSize: 62, lineHeight: '112px', color: CREAM}}>қаңтар</div><div style={{textAlign: 'center', fontFamily: 'Mont', fontWeight: 900, fontSize: 320, lineHeight: '330px', letterSpacing: -10, color: NIGHT, opacity: q, transform: `translateY(${(1 - q) * 120}px)`}}>3</div></div>
+  <Txt x={CX} y={734} s={78} f="Mont" w={900} o={e(T, ev[1] - 0.1, 0.6)}>{tx.full}</Txt><div style={{position: 'absolute', left: CX - 330, width: 660, top: 866, display: 'flex', justifyContent: 'center', gap: 18, alignItems: 'center', opacity: dn, transform: `translateY(${(1 - dn) * 24}px)`}}><Wa s={62} /><span style={{fontFamily: 'Onest', fontWeight: 800, fontSize: 52, color: CREAM}}>{TEL}</span></div></Panel>; };
+const PIC: Record<string, React.FC<X>> = {list: List, areas: Areas, mind: Mind, nums: Nums, cage: Cage, trap: Trap, wave: Wave, triad: Triad, road: Road, start: Start, swing: Swing, knot: Knot, date: DateP, title: Title, end: End};
 
 const Promo: React.FC<{lang: 'ru' | 'kk'}> = ({lang}) => {
   const f = useCurrentFrame(), P: X = lang === 'ru' ? RU : KK, tx: X = TX[lang], T = f / 25;
   const s = P.shots.filter((x: X) => x.o <= f).slice(-1)[0], card = !s.cam;
   return <AbsoluteFill>
-    {P.beats.filter((b: X) => f >= b.a && f < b.b).map((b: X) => { const C = PIC[b.k]; return <C key={b.k + b.a} T={(f - b.a) / 25} D={(b.b - b.a) / 25} ev={(b.ev || []).map((x: number) => x - b.a / 25)} tx={tx} />; })}
-    {!card && <AbsoluteFill style={{background: 'linear-gradient(0deg, rgba(14,6,34,.86) 0%, rgba(14,6,34,.5) 16%, rgba(14,6,34,0) 36%)'}} />}
+    {P.beats.filter((b: X) => f >= b.a && f < b.b).map((b: X) => { const C = PIC[b.k] as React.FC<X>; return <C key={b.k + b.a} T={(f - b.a) / 25} D={(b.b - b.a) / 25} ev={(b.ev || []).map((x: number) => x - b.a / 25)} tx={tx} />; })}
+    {P.caps.some((c: X) => T >= c.a && T < c.b) && <AbsoluteFill style={{background: 'linear-gradient(0deg, rgba(14,6,34,.86) 0%, rgba(14,6,34,.5) 16%, rgba(14,6,34,0) 36%)'}} />}
     {!card && <Caps P={P} T={T} tx={tx} />}
   </AbsoluteFill>;
 };

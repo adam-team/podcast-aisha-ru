@@ -34,7 +34,7 @@ jobs:
           mkdir -p st; for f in $(python3 picks.py ${{ matrix.x.l }} x); do
             npx remotion render bundle ${{ matrix.x.l }} ov.mov --frames=$f-$f --codec=prores --prores-profile=4444 --image-format=png --pixel-format=yuva444p10le --muted --log=error --color-space=bt709
             python3 worker.py ${{ matrix.x.l }} $f $((f+1)) one.mp4 && ffmpeg -v error -y -i one.mp4 -frames:v 1 st/$(printf %05d $f).png; rm -rf p; done
-          ffmpeg -v error -y -pattern_type glob -i 'st/*.png' -vf scale=960:-2,tile=4x7:padding=6 -frames:v 1 -q:v 3 st_${{ matrix.x.l }}.jpg
+          ffmpeg -v error -y -pattern_type glob -i 'st/*.png' -vf scale=960:-2,tile=4x8:padding=6 -frames:v 1 -q:v 3 st_${{ matrix.x.l }}.jpg
       - name: video
         if: needs.prep.outputs.mode != 'stills'
         run: |
