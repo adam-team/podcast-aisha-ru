@@ -26,8 +26,8 @@ def clap(d=.18): return nz_(d,900,3200)*np.exp(-tt(d)*24)
 def whoosh(d=.55): x=nz_(d,300,3400); k=np.linspace(0,1,len(x)); return x*np.sin(np.pi*k**1.4)**2
 def pop_(n=84): t=tt(.12); return np.sin(2*np.pi*(hz(n)*t+60*t*t*8))*np.exp(-t*34)
 PR={"kino":[(45,57,60,64),(41,53,57,60),(48,55,60,64),(43,55,59,62)],"zhurnal":[(50,57,60,65,69),(43,53,59,62,65),(48,55,59,64,67),(45,55,60,64,67)],"kinetika":[(45,57,60,64),(45,57,60,64),(41,53,57,60),(43,55,59,62)],
-"tetrad":[(48,60,64,67),(43,59,62,67),(45,57,60,64),(41,57,60,65)],"chat":[(41,57,60,64,67),(40,55,59,62,67),(45,55,60,64,67),(43,53,57,60,64)],"kollazh":[(43,55,59,62,65),(48,55,58,64),(43,55,59,62,65),(50,54,60,66)],"chertezh":[(50,57,62,65),(46,58,62,65),(41,57,60,65),(48,55,60,64)]}[st]
-BPM=dict(kino=60,zhurnal=92,kinetika=112,tetrad=104,chat=78,kollazh=106,chertezh=100)[st]+int(rng.integers(-3,4)); b=60/BPM; bar=4*b; t=0.; i=0
+"tetrad":[(48,60,64,67),(43,59,62,67),(45,57,60,64),(41,57,60,65)],"chat":[(41,57,60,64,67),(40,55,59,62,67),(45,55,60,64,67),(43,53,57,60,64)],"kollazh":[(43,55,59,62,65),(48,55,58,64),(43,55,59,62,65),(50,54,60,66)],"risunok":[(48,60,64,67),(45,57,60,64),(41,57,60,65),(43,59,62,67)],"chertezh":[(50,57,62,65),(46,58,62,65),(41,57,60,65),(48,55,60,64)]}[st]
+BPM=dict(kino=60,zhurnal=92,kinetika=112,tetrad=104,chat=78,kollazh=106,chertezh=100,risunok=88)[st]+int(rng.integers(-3,4)); b=60/BPM; bar=4*b; t=0.; i=0
 while t<D:
     ch=[n+key for n in PR[i%4]]; hi=ch[1:]
     if st=="kino":
@@ -42,6 +42,8 @@ while t<D:
         [add(m,keys(n,2.6,.5),t+x,.12,.2) for n in hi for x in(0,1.5*b)]; add(m,kick(),t,.4); add(m,kick(),t+2.5*b,.3); [add(m,clap(.12),t+x*b,.08) for x in(1,3)]; [add(m,hat(.04),t+x*b/2,.03) for x in range(8)]
     elif st=="kollazh":
         [add(m,bass(ch[0]-12+o,.3),t+x*b,.42) for x,o in((0,0),(.75,0),(1.5,7),(2.5,10),(3.25,12))]; [add(m,mar(hi[(x*2)%len(hi)]+12),t+x*b*.75,.2,.4*(-1)**x) for x in range(5)]; add(m,kick(),t,.5); add(m,kick(),t+2*b,.5); [add(m,clap(),t+x*b,.18) for x in(1,3)]
+    elif st=="risunok":
+        add(m,pad(ch,bar,2.8),t,.2); [add(m,ks(hi[q%len(hi)]+12,1.5),t+x*b,.26,.4*(-1)**i_) for i_,(x,q) in enumerate(((0,0),(.75,1),(1.5,2),(2.5,1),(3.25,2)))]; [add(m,mar(hi[q]+24,.6),t+x*b,.07,-.3) for x,q in((1,0),(3,2))]; add(m,bass(ch[0]-12,.8*b),t,.26); add(m,kick(),t,.25); add(m,hat(),t+2*b,.05)
     else:
         [add(m,keys(hi[(x*2+x//4)%len(hi)]+12,.5,.2),t+x*b/4,.085,.5*(-1)**x) for x in range(16)]; add(m,pad(ch,bar,3),t,.22); add(m,kick(),t,.35); add(m,kick(),t+2*b,.35)
     t+=bar; i+=1
@@ -58,6 +60,8 @@ for q in P["ev"]:
     elif k=="say": add(fx,pop_(79),T,.10); add(fx,pop_(86),T+.07,.08)
     elif k=="word": add(fx,mar(67+key),T,.13); add(fx,kick(),T,.2)
     elif k=="chart": [add(fx,keys(n+key,.8,.2),T+j*.07,.055) for j,n in enumerate((74,77,81))]
+    elif k=="sc": add(fx,whoosh(.4),T-.15,.05); [add(fx,mar(n+key,.6),T+.08+j*.09,.07) for j,n in enumerate((72,76,79))]
+    elif k=="ph": add(fx,pop_(76),T,.12); add(fx,mar(67+key),T+.05,.08)
     elif k in("head","list","art"): add(fx,whoosh(.4),T-.15,.05)
 bt=P["ban"][0]; add(fx,whoosh(),bt-.2,.06); [add(fx,keys(n+key,1.4,.3),bt+.1+j*.08,.05) for j,n in enumerate((72,76,79))]
 for a in(TK,TK+5.3): add(fx,whoosh(),a-.3,.08); [add(fx,keys(n+key,2,.3),a+.1+j*.09,.07) for j,n in enumerate((67,72,76))]

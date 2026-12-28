@@ -23,7 +23,7 @@ def find(seq,p,start=0,prefix=False):
         if all(seq[i+j]==p[j] or (prefix and seq[i+j].startswith(p[j])) for j in range(len(p))): return i,i+len(p)
     return None
 STY=dict(kino=dict(cut=(6.5,11),chars=44,pause=1.3,z=[1.0,1.14,1.05]),zhurnal=dict(cut=(6,10),chars=46,pause=1.0,z=[1.0,1.1]),kinetika=dict(cut=(2.2,4.2),chars=18,pause=.6,z=[1.0,1.32,1.12,1.5]),
-  tetrad=dict(cut=(5,9),chars=40,pause=.9,z=[1.0,1.1]),chat=dict(cut=(7,12),chars=52,pause=.9,z=[1.0,1.12]),kollazh=dict(cut=(3.5,6.5),chars=26,pause=.7,z=[1.0,1.16]),chertezh=dict(cut=(5,9),chars=40,pause=.8,z=[1.0,1.12]))
+  tetrad=dict(cut=(5,9),chars=40,pause=.9,z=[1.0,1.1]),chat=dict(cut=(7,12),chars=52,pause=.9,z=[1.0,1.12]),kollazh=dict(cut=(3.5,6.5),chars=26,pause=.7,z=[1.0,1.16]),chertezh=dict(cut=(5,9),chars=40,pause=.8,z=[1.0,1.12]),risunok=dict(cut=(4,7),chars=19,pause=.6,z=[1.0,1.14]))
 YO={w.replace("ё","е"):w for w in "живём идёт ребёнок ребёнка ребёнку ещё её моё неё своё твоё вернёт вернёшь придёт начнёт начнётся ушёл пришёл подвёл подвёдет серьёзная серьёзно тяжёлое зовёт поймёт даём посмотрим надоест берёшь живёт живёшь тёплые идёшь войдёт бьёт твоём своём моём поймём сядем зажмём придёшь отберут вдохнём чём нём трём объём начнём войдём пойдёт включённая учёные решёт решётку придёт щёлкнет чётко проживёт устаём растёт".split()}
 END=10.4; BAN=4.8; warn=[]
 def build(r):
@@ -106,8 +106,8 @@ def build(r):
     ctat=next((w["t0"] for w in words if w["cta"]),talk/FPS)-.12
     # ---- banner: on a sentence start, clear of full-screen events
     starts=[w["t0"] for i,w in enumerate(words) if i and (words[i-1]["w"][-1] in ".?!," or w["g"]!=words[i-1]["g"]) and not w["cta"]]
-    want=at(r["ban"]) or talk/FPS*.55; hard=[e["t"] for e in ev if e["k"] in("card","slab","word","say","chart","head","todo","list","check","strike")]
-    full=r["st"] in("kino","kinetika")
+    want=at(r["ban"]) or talk/FPS*.55; hard=[e["t"] for e in ev if e["k"] in("card","slab","word","say","chart","head","todo","list","check","strike","sc","ph")]
+    full=r["st"] in("kino","kinetika","risunok")
     def bad(t): return sum(1 for h in hard if (t-(2.2 if full else 1.4)<h<t+BAN-.1))*3+(5 if t+BAN>ctat-.3 else 0)+(5 if t<6 else 0)+abs(t-want)*.12
     bt=min(starts+[want],key=bad)
     if bad(bt)>=3: warn.append(f"{rid}: banner conflict at {bt:.1f} (len {talk/FPS:.0f})")
