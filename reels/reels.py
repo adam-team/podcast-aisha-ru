@@ -44,6 +44,12 @@ R={
   ev=[("для ума очень","sc","energy"),("тратить лишнюю","ph",0),("Потом он","off",0),("дорогу разрисовал","sc","road"),("и он знает","off",0),("перепрыгнет","sc","bridge"),("Там неизвестность,","ph",0),("он боится","ph",1),("Поэтому он застревает","off",0),("боль застревать","sc","loop"),("чем в неизвестность","ph",0),("Приходите на","off",0)],ban="Поэтому он застревает"),
 "zhizn":Q(file="Вот_это_и_есть_жизнь_чистый_монтаж",st="chisto",title="Вот это и есть жизнь",segs=[(1978.87,1995.75),(1996.27,2024.53)],
   cut=["Это значит, знаешь,"],ev=[("Поэтому я когда","up",0),("в моменте я вот","up",1)],nocta=1),
+"prosba":Q(file="Не_обесценивай_меня_при_детях_подкаст",st="chisto",title="«Не обесценивай\nменя при детях»",segs=[(2915.12,2924.38),(2909.36,2914.96),(2925.58,2938.62),(2943.54,2952.24)],
+  cut=["вот так вот."],ev=[("ты при детях","zm",3.4),("У меня к","up",0),("не надо при","zm",3.4),("если папа","up",1),("если папа","zm",3)],nocta=1,pace=(2.8,5.8)),
+"ushla":Q(file="Мама_всё_спасибо_подкаст",st="chisto",title="«Мама, всё.\nСпасибо»",segs=[(1686.63,1703.03),(1708.69,1722.67),(1724.91,1727.11),(1744.99,1748.65),(1762.05,1763.77)],
+  cut=[],ev=[("она сказала","zm",3),("Поэтому нужно знать","up",0),("Просто послушать","up",1),("Просто послушать","zm",1.6)],nocta=1,pace=(2.8,5.8)),
+"terpish":Q(file="Ты_просто_терпишь_подкаст",st="chisto",title="Терпишь, молчишь…\nа потом болеешь",segs=[(2405.17,2410.91),(2413.51,2416.91),(2423.25,2425.57),(2432.43,2448.47),(2620.80,2635.66)],
+  cut=[],ev=[("Вы просто нажали","zm",3.6),("Просто нужно","up",0),("Когда-нибудь этот","up",1),("Когда-нибудь этот","zm",1.8)],pace=(2.8,5.8)),
 "smm":Q(file="Почему_вас_снова_подводят",st="kinetika",title="Почему вас\nснова и снова\nподводят",segs=[(895.13,935.85),(942.57,960.93)],
   cut=[],mute=["что-то такое сделала.","вообще","оказывается,","То есть","вот","да,"],fix={"с третьего":""},acc=["подвел","подвела","пропала","скопировала","обманет","минус","портятся","страха","перепрошить","условия","хорошо"],
   ev=[("Второй раз она","slab","2"),("Третий","slab","3"),("с четвертым уже","slab","4"),("То есть я","slab","СТОП"),("все будет хорошо.","slab","ВСЁ БУДЕТ\nХОРОШО")],ban="То есть я должна"),
@@ -120,5 +126,5 @@ R={
 }
 for i,(k,r) in enumerate(R.items()): r["id"]=k
 # order in the folder: styles alternate, strongest first
-ORDER="moment opozdal shamany dochki tsennost razvod dofamin vina pri_detyah kaif telefon krik skazka stress poltorasta intuitsiya pizhama trio dengi lichnost planka gorlo kopaet smm meditatsii desyat granitsy telo programma ne_otvetil most nuzhen posuda reshetka rulit zhizn".split()
+ORDER="moment opozdal shamany dochki tsennost razvod dofamin vina pri_detyah kaif telefon krik skazka stress poltorasta intuitsiya pizhama trio dengi lichnost planka gorlo kopaet smm meditatsii desyat granitsy telo programma ne_otvetil most nuzhen posuda reshetka rulit zhizn prosba ushla terpish".split()
 assert sorted(ORDER)==sorted(R),set(ORDER)^set(R)

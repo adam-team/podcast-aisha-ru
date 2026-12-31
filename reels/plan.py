@@ -113,7 +113,7 @@ def build(r):
     if r["st"]=="chisto": bt=talk/FPS
     elif bad(bt)>=3: warn.append(f"{rid}: banner conflict at {bt:.1f} (len {talk/FPS:.0f})")
     # ---- shots
-    shots=[]; cam=2; k=0; lo,hi=S["cut"]; F=round
+    shots=[]; cam=1 if "pace" in r else 2; k=0; lo,hi=r.get("pace",S["cut"]); F=round
     bounds=[]
     for ri,q in enumerate(runs):
         ws=[w for w in words if w["g"]==ri]; t=q["o"]/FPS; end=(q["o"]+q["n"])/FPS; pts=[t]
