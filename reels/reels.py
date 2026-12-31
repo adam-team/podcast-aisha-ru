@@ -50,6 +50,12 @@ R={
   cut=[],ev=[("она сказала","zm",3),("Поэтому нужно знать","up",0),("Просто послушать","up",1),("Просто послушать","zm",1.6)],nocta=1,pace=(2.8,5.8)),
 "terpish":Q(file="Ты_просто_терпишь_подкаст",st="chisto",title="Терпишь, молчишь…\nа потом болеешь",segs=[(2405.17,2410.91),(2413.51,2416.91),(2432.43,2448.47),(2620.80,2635.66)],
   cut=["вот,"],ev=[("Вы просто нажали","zm",3.6),("Просто нужно","up",0),("Когда-нибудь этот","up",1),("Когда-нибудь этот","zm",1.8)],pace=(2.8,5.8)),
+"muzh":Q(file="Как_говорить_с_мужем",st="chisto",title="Как сказать мужу,\nчтобы он услышал",segs=[(2541.93,2549.25),(2549.97,2560.73),(2582.80,2600.62),(2601.08,2610.12),(2610.56,2614.20),(2636.02,2644.80),(2647.10,2651.44)],
+  cut=[],ev=[("То есть мы опять","zm",2),("Знаешь, мне не","up",0),("ты кричишь, я ничего","zm",3),("То есть люди","up",1),("А если это--","zm",4)],nocta=1,pace=(3,6.2)),
+"razvelis":Q(file="Это_из_за_меня",st="chisto",title="«Родители развелись\nиз-за меня»",segs=[(619.28,642.22),(642.48,651.44),(662.34,677.60),(678.36,689.30),(689.94,698.36)],
+  cut=[],ev=[("Ага, я виновата","zm",2),("А если задать","up",0),("ребенок так посчитал","zm",1.5),("Он же не","zm",1.2),("Но это когда","up",1),("это было мое","zm",2)],pace=(3,6.2)),
+"otberut":Q(file="А_вдруг_отберут_деньги",st="chisto",title="Стараетесь,\nа денег больше нет",segs=[(1447.05,1450.69),(1465.23,1478.19),(1480.09,1482.01),(1482.37,1504.35),(1507.61,1516.31),(1519.47,1524.95),(1526.29,1538.73),(1539.01,1563.49)],
+  cut=["там, ну, элементарно так, простое,","какую-то одежду,","как бы"],ev=[("Вот вы столько","zm",3),("можно еще","up",0),("А что будет,","zm",2),("А вдруг у меня заберут","zm",1.5),("Это было давно","up",1),("Это было давно","zm",2)],pace=(3,6.2)),
 "smm":Q(file="Почему_вас_снова_подводят",st="kinetika",title="Почему вас\nснова и снова\nподводят",segs=[(895.13,935.85),(942.57,960.93)],
   cut=[],mute=["что-то такое сделала.","вообще","оказывается,","То есть","вот","да,"],fix={"с третьего":""},acc=["подвел","подвела","пропала","скопировала","обманет","минус","портятся","страха","перепрошить","условия","хорошо"],
   ev=[("Второй раз она","slab","2"),("Третий","slab","3"),("с четвертым уже","slab","4"),("То есть я","slab","СТОП"),("все будет хорошо.","slab","ВСЁ БУДЕТ\nХОРОШО")],ban="То есть я должна"),
@@ -126,5 +132,5 @@ R={
 }
 for i,(k,r) in enumerate(R.items()): r["id"]=k
 # order in the folder: styles alternate, strongest first
-ORDER="moment opozdal shamany dochki tsennost razvod dofamin vina pri_detyah kaif telefon krik skazka stress poltorasta intuitsiya pizhama trio dengi lichnost planka gorlo kopaet smm meditatsii desyat granitsy telo programma ne_otvetil most nuzhen posuda reshetka rulit zhizn prosba ushla terpish".split()
+ORDER="moment opozdal shamany dochki tsennost razvod dofamin vina pri_detyah kaif telefon krik skazka stress poltorasta intuitsiya pizhama trio dengi lichnost planka gorlo kopaet smm meditatsii desyat granitsy telo programma ne_otvetil most nuzhen posuda reshetka rulit zhizn prosba ushla terpish muzh razvelis otberut".split()
 assert sorted(ORDER)==sorted(R),set(ORDER)^set(R)
