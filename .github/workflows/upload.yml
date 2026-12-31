@@ -1,0 +1,25 @@
+name: upload
+on: {push: {branches: [reels], paths: [reels/upload.json]}}
+permissions: {contents: write}
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    outputs: {q: '${{ steps.q.outputs.q }}'}
+    steps:
+      - uses: actions/checkout@v4
+      - id: q
+        run: echo "q=$(tr -d '\n' < reels/upload.json)" >> $GITHUB_OUTPUT
+  small:
+    needs: list
+    runs-on: ubuntu-latest
+    strategy: {fail-fast: false, matrix: {r: '${{ fromJSON(needs.list.outputs.q) }}'}}
+    env: {GH_TOKEN: '${{ github.token }}', R: '${{ matrix.r }}'}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          gh release download reels -p $R.mp4; D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 $R.mp4); B=$(python3 -c "print(int(9.5e6*8/$D/1000-134))")
+          O="-c:v libx264 -preset veryslow -tune film -profile:v high -b:v ${B}k -maxrate $((B*4))k -bufsize $((B*8))k -g 125 -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709"
+          ffmpeg -v error -y -i $R.mp4 $O -pass 1 -an -f null - && ffmpeg -v error -y -i $R.mp4 $O -pass 2 -c:a aac -b:a 128k -movflags +faststart ${R}_up.mp4
+          ls -l ${R}_up.mp4; ffmpeg -hide_banner -nostats -i ${R}_up.mp4 -i $R.mp4 -filter_complex "[0:v][1:v]ssim" -an -f null - 2>&1 | grep -o "SSIM.*"
+          gh release upload reels ${R}_up.mp4 --clobber
