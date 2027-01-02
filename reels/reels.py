@@ -68,6 +68,18 @@ R={
   cut=[],ev=[("А сейчас не","zm",2),("Зачем сразу брать","up",0),("А ребенок?","zm",1),("Это детская позиция.","zm",3),("Но люди, когда","up",1),("Можно разводиться реально,","zm",4)],nocta=1,pace=(3,6.2)),
 "obmanuli":Q(file="Почему_вас_снова_обманывают",st="chisto",title="Почему вас\nснова обманывают?",segs=[(702.60,725.06),(725.36,737.04),(737.40,743.36),(751.61,765.13),(766.21,781.35)],
   cut=[],ev=[("Тебе такое чувство,","zm",3),("Этот человек просто","up",0),("насколько правда,","zm",2),("Я же ценный","up",1),("Я же ценный","zm",1)],pace=(3,6.2)),
+"szhimaetsya":Q(file="Интуиция_или_страх_подкаст",st="chisto",title="Как отличить\nинтуицию от страха?",segs=[(475.48,494.0),(1056.87,1069.6),(1071.73,1085.1),(1090.43,1102.57)],
+  cut=[],ev=[("Страх идет от","zm",2),("А интуиция он","up",0),("кожа или тело","zm",3),("тебе вот не","zm",2),("Поэтому вот это","up",1)],nocta=1,pace=(2.8,5.8)),
+"ponimayu":Q(file="Всё_понимаю_но_снова_возвращаюсь",st="chisto",title="Всё понимаю.\nНо снова возвращаюсь",segs=[(1272.73,1278.6),(1297.17,1313.23),(1356.81,1365.7),(1330.53,1350.24),(1350.83,1355.75)],
+  cut=[],ev=[("Там неизвестность,","zm",2),("ему легче постоянно","zm",3),("А если ты","up",0),("это же тяжело,","zm",1.5),("То есть если","up",1)],nocta=1,pace=(2.8,5.8)),
+"polmoet":Q(file="Пусть_ребёнок_моет_посуду",st="chisto",title="Пусть ребёнок\nмоет посуду",segs=[(2105.75,2123.9),(2125.23,2142.1),(2078.57,2089.5),(2072.17,2078.1),(2142.93,2150.1)],
+  cut=[],ev=[("если вы хотите,","zm",3),("платите им деньги,","up",0),("а для ребенка","zm",2),("что это я","zm",1),("Вот поэтому нужно","up",1)],nocta=1,pace=(2.8,5.8)),
+"sotrudniki":Q(file="Почему_подводят_сотрудники",st="chisto",title="Почему сотрудники\nснова вас подводят?",segs=[(1136.39,1143.4),(1147.15,1148.0),(1148.73,1160.8),(1164.19,1169.45),(1182.41,1209.3),(1209.97,1221.5),(1233.49,1238.6)],
+  cut=["Я им-- и"],ev=[("Один приходит, подводит,","zm",3),("Я потом поняла,","up",0),("Вот тебе не","up",1),("ты должна прописать","zm",2),("они сами не","zm",2),("И вот тогда","up",0)],nocta=1,pace=(3,6.2)),
+"igraetsya":Q(file="Не_спорьте_с_ним",st="chisto",title="Не спорьте с ним.\nВнутри он ещё ребёнок",segs=[(3352.18,3363.0),(3363.10,3392.8),(3401.00,3417.0),(3418.08,3425.4)],
+  cut=[],ev=[("он еще как","zm",2),("ты видишь, что","up",0),("ты даже с","zm",2),("в твое горло","zm",1),("если этот человек","up",1),("если он сам","zm",1.5)],nocta=1,pace=(3,6.2)),
+"vyspalas":Q(file="Вы_не_злая_вы_не_выспались",st="chisto",title="Вы не злая.\nВы просто устали",segs=[(2212.55,2222.6),(2232.19,2254.8),(2392.91,2405.0),(2362.87,2377.3),(2383.73,2392.9)],
+  cut=[],ev=[("это ее страх,","zm",3),("как мужчина бегать","up",0),("Представьте, ты сама","zm",2),("Второй стресс, третий","zm",2),("А иногда женщинам","up",1),("уже нету стресса.","zm",1)],nocta=1,pace=(3,6.2)),
 "smm":Q(file="Почему_вас_снова_подводят",st="kinetika",title="Почему вас\nснова и снова\nподводят",segs=[(895.13,935.85),(942.57,960.93)],
   cut=[],mute=["что-то такое сделала.","вообще","оказывается,","То есть","вот","да,"],fix={"с третьего":""},acc=["подвел","подвела","пропала","скопировала","обманет","минус","портятся","страха","перепрошить","условия","хорошо"],
   ev=[("Второй раз она","slab","2"),("Третий","slab","3"),("с четвертым уже","slab","4"),("То есть я","slab","СТОП"),("все будет хорошо.","slab","ВСЁ БУДЕТ\nХОРОШО")],ban="То есть я должна"),
@@ -144,5 +156,5 @@ R={
 }
 for i,(k,r) in enumerate(R.items()): r["id"]=k
 # order in the folder: styles alternate, strongest first
-ORDER="moment opozdal shamany dochki tsennost razvod dofamin vina pri_detyah kaif telefon krik skazka stress poltorasta intuitsiya pizhama trio dengi lichnost planka gorlo kopaet smm meditatsii desyat granitsy telo programma ne_otvetil most nuzhen posuda reshetka rulit zhizn prosba ushla terpish muzh razvelis otberut opazdyvaet gadzhet chekap prints terpet obmanuli".split()
+ORDER="moment opozdal shamany dochki tsennost razvod dofamin vina pri_detyah kaif telefon krik skazka stress poltorasta intuitsiya pizhama trio dengi lichnost planka gorlo kopaet smm meditatsii desyat granitsy telo programma ne_otvetil most nuzhen posuda reshetka rulit zhizn prosba ushla terpish muzh razvelis otberut opazdyvaet gadzhet chekap prints terpet obmanuli szhimaetsya ponimayu polmoet sotrudniki igraetsya vyspalas".split()
 assert sorted(ORDER)==sorted(R),set(ORDER)^set(R)
